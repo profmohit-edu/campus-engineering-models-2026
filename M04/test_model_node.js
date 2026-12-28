@@ -13,7 +13,7 @@ const report=[];const check=(name,ok)=>{if(!ok)throw Error(name);report.push({na
 const close=(a,b)=>Math.abs(a-b)<1e-7;
 const result=()=>JSON.parse(JSON.stringify(context.window.lastResults));
 const update=obj=>{for(const [k,v] of Object.entries(obj))elements[k].valueAsNumber=v;elements.scenario.listeners.submit({preventDefault(){}});return result()};
-const reset=()=>elements.reset.listeners.click();
+const reset=()=>elements['reset-demo'].listeners.click();
 const baseline=result();
 const shape=[.2,.2,.2,.2,.2,.4,.8,1.5,2,1.8,1.2,1.1,1.3,1.8,2,1.6,1.3,1,1,.8,.6,.5,.4,.3];
 const shapeSum=shape.reduce((a,b)=>a+b,0);

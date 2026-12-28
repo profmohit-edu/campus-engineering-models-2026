@@ -44,3 +44,6 @@ Hourly lumped balance, not a hydraulic network or water-quality assessment. Fixe
 Results are hidden as soon as inputs are changed, the form is invalid, or scenario validation rejects an input. Results reappear only after successful calculation/reset. Numeric algorithms are unchanged. The focused Node component checks still pass. The initial release flaw and the retest are documented separately in the proof evidence.
 
 Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.
+
+### Reset control correction
+The hosted regression audit also reproduced the reset button shadowing the native form reset method. Its identifier is now reset-demo, distinct from the HTMLFormElement reset method. Verify: enter initial volume above capacity, Run comparison, then Reset demo. Expected baseline 966 L unmet, conserved 0 L unmet, 840 L captured.
