@@ -1,0 +1,54 @@
+{
+  "runtime": "v24.24.0",
+  "method": "Execute original script in Node VM with minimal mocked DOM elements, exercising actual run/reset handlers; not a real browser rendering test.",
+  "browser_verification": "Not performed: local Chromium executable unavailable.",
+  "source_sha256": "eb66816a190adb05c764894c1d8e6101fc7ff2c8793fd2df540cdafa0ac76b89",
+  "cases": [
+    {
+      "name": "Entry point renders default result",
+      "pass": true,
+      "observed": "<div class=\"cards\"><div class=\"card\"><b>29.24</b><span>Mean wait (min)</span></div><div class=\"card\"><b>55.67</b><span>95th-percentile wait (min)</span></div><div class=\"card\"><b>74 / 90</b><span>Wait target missed</span></div><div class=\"card\"><b>59"
+    },
+    {
+      "name": "Single customer: wait zero, clearance 4",
+      "pass": true,
+      "observed": {
+        "mean": 0,
+        "clear": 4
+      }
+    },
+    {
+      "name": "Five customers: independent event trace",
+      "pass": true,
+      "observed": {
+        "waits": [
+          0,
+          3,
+          7,
+          9,
+          14
+        ],
+        "mean": 6.6,
+        "p95": 14
+      }
+    },
+    {
+      "name": "Extra counter lowers mean wait",
+      "pass": true,
+      "observed": {
+        "current": 6.6,
+        "extra": 1.6
+      }
+    },
+    {
+      "name": "Invalid input rejected",
+      "pass": true,
+      "observed": "Invalid Customers arriving (range 1–500, integer)."
+    },
+    {
+      "name": "Reset restores defaults",
+      "pass": true,
+      "observed": "Default outputs restored"
+    }
+  ]
+}

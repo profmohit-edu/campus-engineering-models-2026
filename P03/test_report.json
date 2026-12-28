@@ -1,0 +1,43 @@
+{
+  "prototype": "P03",
+  "entry_point": "index.html inline script executed under Node VM with mocked DOM/localStorage/downloads, event handlers invoked",
+  "environment": "Node v24.24.0",
+  "run_utc": "2026-12-28T09:39:25.666Z",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "Seed: one active, one expired, one revoked",
+      "result": "PASS"
+    },
+    {
+      "name": "Add DEMO-004 increases active count to two",
+      "result": "PASS"
+    },
+    {
+      "name": "Duplicate active purpose/code rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Nonfictional participant code rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Revocation recorded, history preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "Future as-of date: 0 active, 2 expired, 2 revoked",
+      "result": "PASS"
+    },
+    {
+      "name": "Reload preserves records and six events",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON export retains registration and revocation events for R004",
+      "result": "PASS"
+    }
+  ],
+  "limits": "JavaScript integration tests with DOM simulation; not actual browser rendering, device accessibility or production validation. Browser screenshot still pending."
+}

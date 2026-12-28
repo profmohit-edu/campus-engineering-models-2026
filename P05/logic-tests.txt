@@ -1,0 +1,7 @@
+PASS: flawed fixture 2 passes, 5 issues, 1 manual review
+PASS: repaired fixture 7 passes, 0 issues, 1 manual review
+PASS: missing title flagged
+PASS: missing language flagged
+PASS: Hindi skips English sentence heuristic
+PASS: headings inside fenced code ignored
+PASS: image marker not counted as hyperlink

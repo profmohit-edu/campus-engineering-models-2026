@@ -1,0 +1,4 @@
+"Timestamp","Item","Type","Change","Balance","Reference"
+"2026-12-28T09:39:25.627Z","water","receipt","6","30","SIM-001 replenishment"
+"2026-12-28T09:39:25.629Z","water","issue","-22","8","SIM-002 issue"
+"2026-12-28T09:39:25.630Z","water","count","-3","5","SIM-003 count variance"

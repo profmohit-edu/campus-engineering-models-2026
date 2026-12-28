@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus Water Tank Demand and Conservation Simulator</title><style>*{box-sizing:border-box}html{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#102f46;background:#e7f0f5}body{margin:0;line-height:1.45}.top{background:#163b58;color:white;display:flex;justify-content:space-between;align-items:center;padding:13px max(25px,calc((100vw - 1220px)/2));gap:24px}.top strong{font-size:14px;letter-spacing:1.3px}.top span{font-size:12px;color:#bfdfdf}main{max-width:1220px;margin:auto;padding:24px 26px 38px}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:18px}.intro h1{font-size:30px;line-height:1.13;margin:2px 0 9px;letter-spacing:-.9px}.intro p{margin:0;color:#557083;max-width:815px;font-size:14px}.tag{background:#d7ecea;color:#176c64;border:1px solid #a7d8ce;white-space:nowrap;font-size:12px;font-weight:700;padding:8px 12px;border-radius:50px}.grid{display:grid;grid-template-columns:345px 1fr;gap:16px;align-items:start}.panel,.metrics>div{background:white;border:1px solid #cbdde7;border-radius:11px;box-shadow:0 3px 7px #173b580b}.panel{padding:18px}.panel h2{font-size:17px;margin:0 0 12px;font-weight:750}.panel p{font-size:12px;color:#526a7a}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}.fields label,.field label{display:block;font-size:12px;font-weight:700;color:#315065}.fields label span,.field label span{display:block;font-size:10px;font-weight:400;color:#5a7282;margin:2px 0 0}.field{margin:10px 0}.fields input,.field input,td input{width:100%;padding:8px;border:1px solid #b5cddb;background:#f8fcff;border-radius:5px;font:inherit;font-size:14px;color:#163b58;min-width:0}button{padding:10px 12px;border:0;background:#12676e;color:white;border-radius:6px;font-weight:700;cursor:pointer}button:hover{background:#0b555c}button.secondary{background:#eaf2f5;color:#24475f;border:1px solid #c2d3dd}.actions{display:flex;gap:8px;margin:14px 0 0}.actions>button:first-child{flex:1}input:focus,button:focus{outline:3px solid #73c0bf;outline-offset:1px}.error{color:#9c2441;font-size:12px;min-height:14px;margin:8px 0 0}.formula{margin-top:13px;border-top:1px solid #d8e2e8;padding:11px 0 0}.formula strong{color:#163b58}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.metrics>div{padding:12px 14px}.metrics small{display:block;color:#577084;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;line-height:1.2}.metrics b{font-size:24px;color:#12676e;display:block;letter-spacing:-.5px;margin-top:2px}.metrics span{font-size:10px;color:#567084}.chart{margin-bottom:12px}.chart h2{margin-bottom:2px}.chart p{margin:2px 0 7px}.legend{display:flex;gap:18px;font-size:11px;color:#567084;margin:5px 0}.legend i{display:inline-block;height:8px;width:12px;margin-right:5px;border-radius:2px}.axis{font-size:11px;fill:#5a7282}.table-wrap{max-height:215px;overflow:auto;border:1px solid #d4e2e8;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}thead th{position:sticky;top:0;background:#e9f2f5;color:#24475f;padding:7px;text-align:right}tbody td{padding:6px 7px;text-align:right;border-top:1px solid #e4edf0}th:first-child,td:first-child{text-align:left}.warn{color:#b34b38;font-weight:700}.good{color:#12676e;font-weight:700}.note{border-top:1px solid #dae5ec;padding-top:10px;margin:13px 0 0!important}.data{font-size:11px;color:#63798b;line-height:1.45}footer{padding:16px 0 0;color:#5c7586;font-size:11px}@media(max-width:900px){.grid{grid-template-columns:1fr}.intro{display:block}.tag{display:inline-block;margin-top:10px}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header class="top"><strong>WORKING MODEL / M04</strong><span>Campus infrastructure • Water resource planning</span></header>
+<main><div class="intro"><div><h1>Water Tank Demand &amp; Conservation Simulator</h1><p>Explore hourly water storage, capture and unmet demand under explicit assumptions. Compare a baseline day with a conservation intervention without changing supply conditions.</p></div><span class="tag">Synthetic 24-hour scenario</span></div>
+<div class="grid"><section class="panel"><h2>Configure your scenario</h2><form id="scenario"><div class="fields">
+<label>Tank capacity (L)<input type="number" id="cap" min="1" max="10000000" step="1" value="4000" required></label>
+<label>Initial volume (L)<input type="number" id="init" min="0" max="10000000" step="1" value="2400" required></label>
+<label>Daily demand (L)<input type="number" id="demand" min="0" max="10000000" step="1" value="6400" required></label>
+<label>Daily supply (L)<input type="number" id="recharge" min="0" max="10000000" step="1" value="2200" required><span>Evenly distributed</span></label>
+<label>Rainfall (mm)<input type="number" id="rain" min="0" max="1000" step="0.1" value="8" required></label>
+<label>Catchment area (m²)<input type="number" id="area" min="0" max="100000" step="1" value="140" required></label>
+<label>Capture efficiency (%)<input type="number" id="eff" min="0" max="100" step="1" value="75" required></label>
+<label>Rain event hour (0–23)<input type="number" id="rainhour" min="0" max="23" step="1" value="13" required></label>
+<label>Conservation (%)<input type="number" id="save" min="0" max="100" step="1" value="20" required><span>Uniform demand reduction</span></label>
+</div><div class="actions"><button type="submit">Run comparison</button><button type="button" id="reset" class="secondary">Reset demo</button></div><p role="alert" id="error" class="error"></p></form>
+<div class="formula"><strong>Model assumptions</strong><p>At each hourly step, incoming supply and rain capture enter the tank first. Overflow is removed, then demand is served from stored water. The remaining volume becomes the next hour's opening stock.</p><p><b>Rain capture (L)</b> = rainfall (mm) × area (m²) × efficiency. The fixed demand shape peaks at morning and afternoon.</p><p>Planning illustration only. This does not model hydraulic pressure, water quality, evaporation or observed campus demand.</p></div></section>
+<section><div class="metrics">
+<div><small>Baseline unmet demand</small><b id="bUnmet"></b><span id="bService"></span></div>
+<div><small>Conservation unmet</small><b id="sUnmet"></b><span id="sService"></span></div>
+<div><small>Unmet avoided</small><b id="avoid"></b><span id="capture"></span></div>
+</div><section class="panel chart"><h2>Tank storage across the day</h2><p>Hourly closing inventory. The upper dashed line is capacity; the bottom line means empty storage.</p><div class="legend"><span><i style="background:#db6f42"></i>Baseline storage</span><span><i style="background:#147d7f"></i>Conservation storage</span></div><svg id="plot" viewBox="0 0 760 245" role="img" aria-label="Storage over time" style="width:100%;display:block"></svg><p id="balance" class="note"></p></section>
+<section class="panel"><h2>Hourly ledger</h2><div class="table-wrap"><table><thead><tr><th>Hour</th><th>Inflow (L)</th><th>Base demand</th><th>Base storage</th><th>Base unmet</th><th>Saved storage</th><th>Saved unmet</th></tr></thead><tbody id="rows"></tbody></table></div><p id="overflow" class="note"></p></section></section>
+</div><footer>Working model demonstration · Units: litres unless specified · Synthetic inputs only · No external systems or network calls</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=x=>Math.abs(x)<.00001?'0':Math.round(x).toLocaleString('en-IN');
+const shape=[.2,.2,.2,.2,.2,.4,.8,1.5,2,1.8,1.2,1.1,1.3,1.8,2,1.6,1.3,1,1,.8,.6,.5,.4,.3];
+function simulate(c, reduction) {
+ const weights=shape.reduce((a,b)=>a+b,0), rain=c.rain*c.area*c.eff/100;
+ let stock=c.init, totalIn=0,totalDemand=0,totalServed=0,totalOverflow=0,totalUnmet=0;
+ let rows=[];
+ for(let h=0;h<24;h++){
+  const incoming=c.recharge/24+(h===c.rainhour?rain:0), demand=c.demand*shape[h]/weights*(1-reduction/100);
+  const available=stock+incoming, overflow=Math.max(0,available-c.cap), usable=Math.min(c.cap,available), served=Math.min(usable,demand);
+  stock=usable-served;const unmet=demand-served;
+  totalIn+=incoming;totalDemand+=demand;totalServed+=served;totalOverflow+=overflow;totalUnmet+=unmet;
+  rows.push({h,incoming,demand,closed:stock,served,unmet,overflow});
+ }
+ const residual=c.init+totalIn-totalServed-totalOverflow-stock;
+ return {rows,totalIn,totalDemand,totalServed,totalOverflow,totalUnmet,end:stock,residual,rain};
+}
+function render(c) {
+ const b=simulate(c,0),s=simulate(c,c.save);
+ $('bUnmet').textContent=fmt(b.totalUnmet)+' L';$('sUnmet').textContent=fmt(s.totalUnmet)+' L';$('avoid').textContent=fmt(b.totalUnmet-s.totalUnmet)+' L';
+ const pct=r=>r.totalDemand===0?'No demand':(100*r.totalServed/r.totalDemand).toFixed(1)+'% demand served';
+ $('bService').textContent=pct(b);$('sService').textContent=pct(s);$('capture').textContent='Captured rainfall: '+fmt(b.rain)+' L';
+ $('balance').textContent='Mass-balance residual: baseline '+b.residual.toExponential(1)+' L; conservation '+s.residual.toExponential(1)+' L (floating-point tolerance). Closing stock: '+fmt(b.end)+' L vs '+fmt(s.end)+' L.';
+ $('overflow').textContent='Overflow: '+fmt(b.totalOverflow)+' L baseline / '+fmt(s.totalOverflow)+' L conservation. 24 hourly steps; table values rounded for display.';
+ $('rows').innerHTML=b.rows.map((r,i)=>'<tr><td>'+String(r.h).padStart(2,'0')+':00</td><td>'+fmt(r.incoming)+'</td><td>'+fmt(r.demand)+'</td><td>'+fmt(r.closed)+'</td><td class="'+(r.unmet>1e-8?'warn':'')+'">'+fmt(r.unmet)+'</td><td>'+fmt(s.rows[i].closed)+'</td><td>'+fmt(s.rows[i].unmet)+'</td></tr>').join('');
+ const left=58,right=738,top=18,bottom=213, x=h=>left+(right-left)*h/24,y=v=>bottom-(bottom-top)*v/c.cap;
+ let svg='';for(let n=0;n<=4;n++){let v=c.cap*n/4;svg+='<line x1="'+left+'" y1="'+y(v)+'" x2="'+right+'" y2="'+y(v)+'" stroke="#d5e3ea" stroke-dasharray="'+(n===4?'5 4':'0')+'"/><text x="'+(left-7)+'" y="'+(y(v)+4)+'" text-anchor="end" class="axis">'+fmt(v)+'</text>';}
+ for(let n=0;n<=24;n+=3)svg+='<text x="'+x(n)+'" y="236" text-anchor="middle" class="axis">'+String(n).padStart(2,'0')+':00</text>';
+ const poly=r=>[{closed:c.init},...r.rows].map((p,i)=>x(i)+','+y(p.closed)).join(' ');
+ svg+='<polyline fill="none" stroke="#db6f42" stroke-width="4" stroke-linejoin="round" points="'+poly(b)+'"/><polyline fill="none" stroke="#147d7f" stroke-width="4" stroke-linejoin="round" points="'+poly(s)+'"/>';
+ $('plot').innerHTML=svg;
+ window.lastResults={config:c,baseline:b,conservation:s};
+}
+function run(){
+ const c={};for(const k of ['cap','init','demand','recharge','rain','area','eff','rainhour','save'])c[k]=$ (k).valueAsNumber;
+ if(Object.values(c).some(v=>!Number.isFinite(v))||!$('scenario').checkValidity()||c.init>c.cap){
+  $('error').textContent='Use valid values: initial volume must not exceed capacity.';return false;
+ }
+ $('error').textContent='';render(c);return true;
+}
+$('scenario').addEventListener('submit',e=>{e.preventDefault();run()});
+$('reset').addEventListener('click',()=>{$('scenario').reset();run()});
+run();
+</script></body></html>

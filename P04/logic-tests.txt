@@ -1,0 +1,6 @@
+PASS: Registration rejects duplicate case-insensitive serial
+PASS: Return to service without repair rejected
+PASS: Repair intake and return changes state, preserving preceding event
+PASS: Transfer keeps state
+PASS: Recycled asset closes further custody events
+PASS: CSV quoting and spreadsheet formula-prefix neutralization

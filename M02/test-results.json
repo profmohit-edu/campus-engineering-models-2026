@@ -1,0 +1,54 @@
+{
+  "runtime": "v24.24.0",
+  "method": "Execute original script in Node VM with minimal mocked DOM elements, exercising actual run/reset handlers; not a real browser rendering test.",
+  "browser_verification": "Not performed: local Chromium executable unavailable.",
+  "source_sha256": "550d6c26453b5488e1cce9a44ff001020310afbab8270bf59f646d9549117c65",
+  "cases": [
+    {
+      "name": "Entry point renders default result",
+      "pass": true,
+      "observed": "<div class=\"cards\"><div class=\"card\"><b>32</b><span>Enumerated scenarios</span></div><div class=\"card\"><b>23 / 32</b><span>At least one viable copy</span></div><div class=\"card\"><b>14 / 32</b><span>Both targets met</span></div></div><h3>Recovery path"
+    },
+    {
+      "name": "32 combinations and 14 target-meeting scenarios",
+      "pass": true,
+      "observed": {
+        "scenarios": 32,
+        "both": 14
+      }
+    },
+    {
+      "name": "All failures blocks recovery",
+      "pass": true,
+      "observed": {
+        "f": [
+          "Site",
+          "Local copy",
+          "WAN",
+          "Cloud copy",
+          "Offline copy"
+        ],
+        "success": false,
+        "rtoMet": false,
+        "rpoMet": false
+      }
+    },
+    {
+      "name": "Relaxed targets recover exactly 23 subsets",
+      "pass": true,
+      "observed": {
+        "both": 23
+      }
+    },
+    {
+      "name": "Invalid input rejected",
+      "pass": true,
+      "observed": "Invalid Recovery time target (minutes) (range 1–720)."
+    },
+    {
+      "name": "Reset restores defaults",
+      "pass": true,
+      "observed": "Default outputs restored"
+    }
+  ]
+}

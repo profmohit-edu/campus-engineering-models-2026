@@ -1,0 +1,137 @@
+{
+  "result": "PASS",
+  "scope": "Node VM with in-memory DOM fixture; actual HTML script and form-event handlers, not browser-rendering validation",
+  "checks": [
+    {
+      "name": "5 client rows rendered",
+      "result": "PASS"
+    },
+    {
+      "name": "Equal-weight result matches independent bisection",
+      "result": "PASS"
+    },
+    {
+      "name": "Weighted result matches independent bisection",
+      "result": "PASS"
+    },
+    {
+      "name": "Both allocations conserve 100 Mbps",
+      "result": "PASS"
+    },
+    {
+      "name": "Both allocations obey demand caps and non-negativity",
+      "result": "PASS"
+    },
+    {
+      "name": "Equal-weight known solution",
+      "result": "PASS"
+    },
+    {
+      "name": "Weighted known solution",
+      "result": "PASS"
+    },
+    {
+      "name": "Weighted Jain index matches reference",
+      "result": "PASS"
+    },
+    {
+      "name": "Excess capacity serves all demand",
+      "result": "PASS"
+    },
+    {
+      "name": "Perfect fulfilment fairness index is 1",
+      "result": "PASS"
+    },
+    {
+      "name": "Zero capacity gives zero bandwidth",
+      "result": "PASS"
+    },
+    {
+      "name": "Zero capacity fairness undefined, shown as N/A",
+      "result": "PASS"
+    },
+    {
+      "name": "Target above demand rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Equal weights identical allocation",
+      "result": "PASS"
+    },
+    {
+      "name": "Zero demand yields zero allocation",
+      "result": "PASS"
+    },
+    {
+      "name": "Zero target excluded from target denominator",
+      "result": "PASS"
+    },
+    {
+      "name": "Reset restores defaults",
+      "result": "PASS"
+    }
+  ],
+  "demo": {
+    "capacity": 100,
+    "clients": [
+      {
+        "name": "Video class",
+        "d": 40,
+        "w": 3,
+        "t": 30
+      },
+      {
+        "name": "Research sync",
+        "d": 50,
+        "w": 1,
+        "t": 15
+      },
+      {
+        "name": "ERP access",
+        "d": 15,
+        "w": 4,
+        "t": 10
+      },
+      {
+        "name": "Lab downloads",
+        "d": 65,
+        "w": 1,
+        "t": 20
+      },
+      {
+        "name": "Guest Wi-Fi",
+        "d": 25,
+        "w": 1,
+        "t": 5
+      }
+    ],
+    "equal": [
+      21.25,
+      21.25,
+      15,
+      21.25,
+      21.25
+    ],
+    "weighted": [
+      40,
+      14.999999999999998,
+      15,
+      14.999999999999998,
+      14.999999999999998
+    ],
+    "statsEqual": {
+      "util": 100,
+      "fairness": 0.8565259518780933,
+      "used": 100,
+      "targetCount": 4,
+      "targetEligible": 5
+    },
+    "statsWeighted": {
+      "util": 100,
+      "fairness": 0.7831178347713037,
+      "used": 100,
+      "targetCount": 4,
+      "targetEligible": 5
+    }
+  }
+}

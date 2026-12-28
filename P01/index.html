@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accessible Campus Route Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f4;color:#173d43;font:16px system-ui,sans-serif}header{padding:30px 5%;background:#134d56;color:white}header p{color:#bce4df;margin:9px 0}h1{font-size:34px;margin:5px 0}small,.sub{color:#4e686c}main{max-width:1280px;margin:auto;padding:26px;display:grid;grid-template-columns:330px 1fr;gap:22px}.card{border:1px solid #d4e2e2;background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 14px #1f464912}h2{font-size:20px;margin:0 0 17px}label{font-weight:650;display:block;margin:14px 0 5px}select,button{width:100%;padding:11px;font:inherit;border:1px solid #abc3c6;border-radius:9px;background:#fff;color:#173d43}button{cursor:pointer;background:#107466;color:#fff;border:0;font-weight:750;margin-top:20px}button:hover{background:#09594f}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#e6f5f1;border-radius:10px;padding:15px}.metric strong{font-size:24px;display:block;color:#086b5c}.map{margin-top:18px;width:100%;background:#f6faf8;border:1px solid #d4e2e2;border-radius:12px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:10px}.dot{display:inline-block;width:22px;margin-right:5px;border-top:4px solid #a4b8bc;vertical-align:middle}.accessible{border-color:#078b71}.stairs{border-color:#d7953d;border-style:dashed}.closed{border-color:#b54e54}.results{margin-top:14px;border-left:4px solid #078b71;padding:12px;background:#edf8f4;min-height:58px;line-height:1.5}.error{color:#b12734;font-weight:700}.notice{font-size:13px;line-height:1.5;margin-top:18px;color:#526767}footer{text-align:center;padding:10px;color:#637b7b;font-size:13px}@media(max-width:770px){main{display:block}.card{margin-bottom:16px}h1{font-size:26px}}
+</style></head><body><header><p>ACCESSIBILITY • CAMPUS MOBILITY • DEMONSTRATION</p><h1>Accessible Campus Route Planner</h1><p>Find a traversable path across a fictional campus while considering stairs and temporary closures.</p></header>
+<main><section class="card"><h2>Route preferences</h2><label for="start">Start landmark</label><select id="start"></select><label for="end">Destination</label><select id="end"></select><label for="mode">Mobility preference</label><select id="mode"><option value="stepfree">Step-free only</option><option value="any">Any marked path</option></select><label for="closure">Temporary closure</label><select id="closure"><option value="">None</option></select><button id="run">Calculate route</button><div class="notice">Synthetic graph and route lengths. A step-free route only excludes modeled stair links; it does not certify slopes, surfaces, lifts, clearance, or real-world access. Schematic, not a map for navigation.</div></section>
+<section class="card"><h2>Recommended route</h2><div class="grid"><div class="metric"><small>Distance</small><strong id="distance">—</strong></div><div class="metric"><small>Path segments</small><strong id="segments">—</strong></div></div><svg id="map" class="map" role="img" aria-label="Schematic route graph" viewBox="0 0 760 360"></svg><div class="legend"><span><i class="dot accessible"></i> Selected route</span><span><i class="dot"></i> Other path</span><span><i class="dot stairs"></i> Stairs</span><span><i class="dot closed"></i> Closed path</span></div><div class="results" aria-live="polite" id="result"></div></section></main>
+<footer>Functional prototype • Fictional input data • No live campus navigation</footer>
+<script>
+'use strict';
+const nodes=[['Gate',75,180],['Admin',245,83],['Library',438,83],['Lab',625,180],['Cafeteria',255,280],['Lawn',458,280]];
+const links=[['Gate','Admin',90,false],['Admin','Library',100,true],['Library','Lab',90,false],['Gate','Cafeteria',120,false],['Cafeteria','Lawn',80,false],['Lawn','Lab',95,false],['Admin','Cafeteria',45,false],['Library','Lawn',115,false],['Admin','Lab',190,true]];
+const el=id=>document.getElementById(id);const edgeId=(a,b)=>[a,b].sort().join('|');
+for(const n of nodes){for(const id of ['start','end'])el(id).add(new Option(n[0],n[0]));}
+for(const l of links)el('closure').add(new Option(l[0]+' ↔ '+l[1],edgeId(...l)));
+el('end').value='Lab';
+function solve(start,end,mode,closure){
+const unvisited=new Set(nodes.map(n=>n[0])),dist=Object.fromEntries(nodes.map(n=>[n[0],Infinity])),prev={};dist[start]=0;
+while(unvisited.size){let u=[...unvisited].reduce((a,b)=>dist[a]<=dist[b]?a:b);if(!Number.isFinite(dist[u]))break;unvisited.delete(u);if(u===end)break;
+for(const [a,b,length,stairs] of links){if((mode==='stepfree'&&stairs)||edgeId(a,b)===closure)continue;
+const v=a===u?b:b===u?a:null;if(v===null||!unvisited.has(v))continue;const nd=dist[u]+length;if(nd<dist[v]){dist[v]=nd;prev[v]=u;}}}
+if(!Number.isFinite(dist[end]))return null;
+const path=[end];while(path[0]!==start) path.unshift(prev[path[0]]);
+return {path,distance:dist[end]};
+}
+function svg(tag,attrs,content){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);if(content!==undefined)n.textContent=content;return n;}
+function draw(path,closure){
+const m=el('map');m.replaceChildren();const chosen=new Set(path.slice(1).map((n,i)=>edgeId(n,path[i])));
+const lookup=Object.fromEntries(nodes.map(n=>[n[0],n]));
+for(const[a,b,len,stairs]of links){const A=lookup[a],B=lookup[b],id=edgeId(a,b),cl=id===closure,sel=chosen.has(id);
+m.append(svg('line',{x1:A[1],y1:A[2],x2:B[1],y2:B[2],stroke:cl?'#b54e54':sel?'#078b71':stairs?'#d7953d':'#a4b8bc','stroke-width':sel?7:4,'stroke-dasharray':cl||stairs?'9 5':'none','stroke-linecap':'round'}));
+const x=(A[1]+B[1])/2,y=(A[2]+B[2])/2;
+m.append(svg('text',{x,y:y-10,'text-anchor':'middle','font-size':12,'font-weight':650,fill:'#36585b',stroke:'#f6faf8','stroke-width':4,'paint-order':'stroke'},len+' m'+(stairs?' • stairs':'')));}
+for(const[n,x,y]of nodes){m.append(svg('circle',{cx:x,cy:y,r:15,fill:path.includes(n)?'#078b71':'#fff',stroke:'#134d56','stroke-width':2}));m.append(svg('text',{x,y:y+35,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#173d43',stroke:'#f6faf8','stroke-width':4,'paint-order':'stroke'},n));}}
+function run(){const start=el('start').value,end=el('end').value,mode=el('mode').value,cl=el('closure').value,r=solve(start,end,mode,cl);el('distance').textContent=r?r.distance+' m':'Unavailable';el('segments').textContent=r?String(r.path.length-1):'—';el('result').classList.toggle('error',!r);el('result').textContent=r?'Path: '+r.path.join(' → ')+(mode==='stepfree'?' • No modeled stairs.':' • Includes any marked paths.'):'No route satisfies the selected constraints. Try another destination or closure.';draw(r?r.path:[],cl);}
+el('run').addEventListener('click',run);run();
+</script></body></html>

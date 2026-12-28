@@ -1,0 +1,47 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parent
+logs=[]
+def ok(s): logs.append('PASS: '+s)
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1440,'height':1080},device_scale_factor=1,accept_downloads=True)
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto((ROOT/'index.html').as_uri())
+    page.locator('#document button[type=submit]').click()
+    expect(page.locator('#err')).to_have_text('Paste some document content before checking.')
+    ok('Empty content is rejected.')
+    page.locator('#sample').click()
+    expect(page.locator('#passes')).to_have_text('2')
+    expect(page.locator('#issues')).to_have_text('5')
+    expect(page.locator('#manual')).to_have_text('1')
+    expect(page.locator('#results article')).to_have_count(8)
+    ok('Fictional flawed document yields 2 passes, 5 issues, 1 manual review.')
+    page.screenshot(path=str(ROOT/'demo.png'),full_page=True)
+    with page.expect_download() as d:
+        page.locator('#export').click()
+    d.value.save_as(str(ROOT/'test-findings.txt'))
+    raw=(ROOT/'test-findings.txt').read_text()
+    assert 'Issue | Heading hierarchy' in raw and 'Review | Rendered accessibility' in raw
+    ok('Download contains actionable issue and manual-review findings.')
+    page.locator('#table').select_option('na')
+    page.locator('#content').fill('# Lab orientation\nWelcome to the lab.\n## Safety\n![Emergency exit sign](exit.png)\n[Lab safety guidance](https://example.org/safety).')
+    page.locator('#document button[type=submit]').click()
+    expect(page.locator('#passes')).to_have_text('7')
+    expect(page.locator('#issues')).to_have_text('0')
+    expect(page.locator('#manual')).to_have_text('1')
+    ok('Corrected sample yields 7 passes, 0 issue markers, 1 unavoidable manual review.')
+    page.screenshot(path=str(ROOT/'corrected.png'),full_page=True)
+    page.locator('#lang').select_option('hi')
+    page.locator('#document button[type=submit]').click()
+    expect(page.locator('#manual')).to_have_text('2')
+    ok('Non-English selection skips English sentence-length heuristic.')
+    page.locator('#clear').click()
+    expect(page.locator('#export')).to_be_disabled()
+    expect(page.locator('#results article')).to_have_count(0)
+    ok('Clear resets results and blocks stale export.')
+    assert not errors, errors
+    ok('No uncaught browser JavaScript errors.')
+    browser.close()
+(ROOT/'tests.txt').write_text('\n'.join(logs)+'\n')
+print('\n'.join(logs))

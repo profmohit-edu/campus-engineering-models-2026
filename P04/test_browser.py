@@ -1,0 +1,60 @@
+from pathlib import Path
+import csv
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parent
+logs=[]
+def ok(s): logs.append('PASS: '+s)
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1440,'height':1080},device_scale_factor=1,accept_downloads=True)
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto((ROOT/'index.html').as_uri())
+    expect(page.locator('#nAssets')).to_have_text('0')
+    page.locator('#seed').click()
+    for selector, value in [('nAssets','4'),('nRepair','1'),('nReuse','2'),('nDisposal','1')]:
+        expect(page.locator('#'+selector)).to_have_text(value)
+    expect(page.locator('#ledger article')).to_have_count(9)
+    ok('Fictional data yields 4 assets, 1 repair, 2 in service/reused, 1 recycled and 9 historical events.')
+    page.screenshot(path=str(ROOT/'demo.png'),full_page=True)
+    page.reload()
+    expect(page.locator('#nAssets')).to_have_text('4')
+    expect(page.locator('#ledger article')).to_have_count(9)
+    ok('Reload preserves the fictional ledger and inventory in browser-local storage.')
+    page.locator('#serial').fill('lab-pc-017')
+    page.locator('#custodian').fill('Stores')
+    page.locator('#register button').click()
+    expect(page.locator('#registerErr')).to_have_text('Serial already registered.')
+    ok('Duplicate serial (case-insensitive) is rejected.')
+    page.locator('#asset').select_option('SW-023')
+    page.locator('#event').select_option('Transfer')
+    page.locator('#destination').fill('Lab')
+    page.locator('#reason').fill('This should not be allowed')
+    page.locator('#movement button').click()
+    expect(page.locator('#moveErr')).to_have_text('Recycled assets are closed; new movements are blocked.')
+    expect(page.locator('#ledger article')).to_have_count(9)
+    ok('Post-recycle transfer is blocked; historical count unchanged.')
+    page.locator('#asset').select_option('PRN-005')
+    page.locator('#event').select_option('Return to service')
+    page.locator('#movement button').click()
+    expect(page.locator('#moveErr')).to_have_text('Return to service requires repair intake first.')
+    ok('Repair workflow requires intake before return.')
+    page.locator('#asset').select_option('MON-008')
+    page.locator('#destination').fill('Lab 1')
+    page.locator('#reason').fill('Bench test completed')
+    page.locator('#movement button').click()
+    expect(page.locator('#nRepair')).to_have_text('0')
+    expect(page.locator('#nReuse')).to_have_text('3')
+    expect(page.locator('#ledger article')).to_have_count(10)
+    ok('Repair return updates state and appends exactly one event.')
+    with page.expect_download() as d:
+        page.locator('#export').click()
+    d.value.save_as(str(ROOT/'test-ledger.csv'))
+    with (ROOT/'test-ledger.csv').open(newline='') as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==10 and rows[-1]['serial']=='MON-008' and rows[-1]['state']=='Reused'
+    ok('CSV export contains all 10 event rows with correct last record.')
+    assert not errors, errors
+    ok('No uncaught browser JavaScript errors.')
+    browser.close()
+(ROOT/'tests.txt').write_text('\n'.join(logs)+'\n')
+print('\n'.join(logs))

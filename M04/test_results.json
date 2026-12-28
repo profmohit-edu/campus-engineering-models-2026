@@ -1,0 +1,563 @@
+{
+  "result": "PASS",
+  "scope": "Node VM with in-memory DOM fixture; actual HTML script and form-event handlers, not browser-rendering validation",
+  "checks": [
+    {
+      "name": "24 hourly rows rendered",
+      "result": "PASS"
+    },
+    {
+      "name": "Rain capture is 840 L",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline end matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline totalUnmet matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline totalOverflow matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline totalServed matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline totalDemand matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline stock remains within tank bounds",
+      "result": "PASS"
+    },
+    {
+      "name": "baseline has conserved mass",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation end matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation totalUnmet matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation totalOverflow matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation totalServed matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation totalDemand matches independent ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation stock remains within tank bounds",
+      "result": "PASS"
+    },
+    {
+      "name": "conservation has conserved mass",
+      "result": "PASS"
+    },
+    {
+      "name": "Conservation demonstrably reduces unmet demand",
+      "result": "PASS"
+    },
+    {
+      "name": "No supply and empty tank gives total unmet 240 L",
+      "result": "PASS"
+    },
+    {
+      "name": "Full tank and no demand gives 240 L overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "Full tank and no demand retains 100 L",
+      "result": "PASS"
+    },
+    {
+      "name": "Initial volume above capacity is rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Reset restores scenario",
+      "result": "PASS"
+    }
+  ],
+  "demo": {
+    "config": {
+      "cap": 4000,
+      "init": 2400,
+      "demand": 6400,
+      "recharge": 2200,
+      "rain": 8,
+      "area": 140,
+      "eff": 75,
+      "rainhour": 13,
+      "save": 20
+    },
+    "baseline": {
+      "rows": [
+        {
+          "h": 0,
+          "incoming": 91.66666666666667,
+          "demand": 57.14285714285714,
+          "closed": 2434.523809523809,
+          "served": 57.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 1,
+          "incoming": 91.66666666666667,
+          "demand": 57.14285714285714,
+          "closed": 2469.0476190476184,
+          "served": 57.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 2,
+          "incoming": 91.66666666666667,
+          "demand": 57.14285714285714,
+          "closed": 2503.5714285714275,
+          "served": 57.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 3,
+          "incoming": 91.66666666666667,
+          "demand": 57.14285714285714,
+          "closed": 2538.0952380952367,
+          "served": 57.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 4,
+          "incoming": 91.66666666666667,
+          "demand": 57.14285714285714,
+          "closed": 2572.619047619046,
+          "served": 57.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 5,
+          "incoming": 91.66666666666667,
+          "demand": 114.28571428571428,
+          "closed": 2549.999999999998,
+          "served": 114.28571428571428,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 6,
+          "incoming": 91.66666666666667,
+          "demand": 228.57142857142856,
+          "closed": 2413.0952380952363,
+          "served": 228.57142857142856,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 7,
+          "incoming": 91.66666666666667,
+          "demand": 428.57142857142856,
+          "closed": 2076.1904761904743,
+          "served": 428.57142857142856,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 8,
+          "incoming": 91.66666666666667,
+          "demand": 571.4285714285713,
+          "closed": 1596.4285714285695,
+          "served": 571.4285714285713,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 9,
+          "incoming": 91.66666666666667,
+          "demand": 514.2857142857142,
+          "closed": 1173.809523809522,
+          "served": 514.2857142857142,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 10,
+          "incoming": 91.66666666666667,
+          "demand": 342.85714285714283,
+          "closed": 922.6190476190459,
+          "served": 342.85714285714283,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 11,
+          "incoming": 91.66666666666667,
+          "demand": 314.2857142857143,
+          "closed": 699.9999999999982,
+          "served": 314.2857142857143,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 12,
+          "incoming": 91.66666666666667,
+          "demand": 371.4285714285714,
+          "closed": 420.2380952380934,
+          "served": 371.4285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 13,
+          "incoming": 931.6666666666666,
+          "demand": 514.2857142857142,
+          "closed": 837.6190476190459,
+          "served": 514.2857142857142,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 14,
+          "incoming": 91.66666666666667,
+          "demand": 571.4285714285713,
+          "closed": 357.8571428571412,
+          "served": 571.4285714285713,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 15,
+          "incoming": 91.66666666666667,
+          "demand": 457.1428571428571,
+          "closed": 0,
+          "served": 449.52380952380787,
+          "unmet": 7.61904761904924,
+          "overflow": 0
+        },
+        {
+          "h": 16,
+          "incoming": 91.66666666666667,
+          "demand": 371.4285714285714,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 279.7619047619047,
+          "overflow": 0
+        },
+        {
+          "h": 17,
+          "incoming": 91.66666666666667,
+          "demand": 285.71428571428567,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 194.04761904761898,
+          "overflow": 0
+        },
+        {
+          "h": 18,
+          "incoming": 91.66666666666667,
+          "demand": 285.71428571428567,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 194.04761904761898,
+          "overflow": 0
+        },
+        {
+          "h": 19,
+          "incoming": 91.66666666666667,
+          "demand": 228.57142857142856,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 136.90476190476187,
+          "overflow": 0
+        },
+        {
+          "h": 20,
+          "incoming": 91.66666666666667,
+          "demand": 171.42857142857142,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 79.76190476190474,
+          "overflow": 0
+        },
+        {
+          "h": 21,
+          "incoming": 91.66666666666667,
+          "demand": 142.85714285714283,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 51.19047619047616,
+          "overflow": 0
+        },
+        {
+          "h": 22,
+          "incoming": 91.66666666666667,
+          "demand": 114.28571428571428,
+          "closed": 0,
+          "served": 91.66666666666667,
+          "unmet": 22.619047619047606,
+          "overflow": 0
+        },
+        {
+          "h": 23,
+          "incoming": 91.66666666666667,
+          "demand": 85.71428571428571,
+          "closed": 5.952380952380963,
+          "served": 85.71428571428571,
+          "unmet": 0,
+          "overflow": 0
+        }
+      ],
+      "totalIn": 3039.999999999998,
+      "totalDemand": 6399.999999999998,
+      "totalServed": 5434.047619047618,
+      "totalOverflow": 0,
+      "totalUnmet": 965.9523809523823,
+      "end": 5.952380952380963,
+      "residual": -1.1368683772161603e-12,
+      "rain": 840
+    },
+    "conservation": {
+      "rows": [
+        {
+          "h": 0,
+          "incoming": 91.66666666666667,
+          "demand": 45.714285714285715,
+          "closed": 2445.9523809523807,
+          "served": 45.714285714285715,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 1,
+          "incoming": 91.66666666666667,
+          "demand": 45.714285714285715,
+          "closed": 2491.9047619047615,
+          "served": 45.714285714285715,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 2,
+          "incoming": 91.66666666666667,
+          "demand": 45.714285714285715,
+          "closed": 2537.857142857142,
+          "served": 45.714285714285715,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 3,
+          "incoming": 91.66666666666667,
+          "demand": 45.714285714285715,
+          "closed": 2583.809523809523,
+          "served": 45.714285714285715,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 4,
+          "incoming": 91.66666666666667,
+          "demand": 45.714285714285715,
+          "closed": 2629.7619047619037,
+          "served": 45.714285714285715,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 5,
+          "incoming": 91.66666666666667,
+          "demand": 91.42857142857143,
+          "closed": 2629.9999999999986,
+          "served": 91.42857142857143,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 6,
+          "incoming": 91.66666666666667,
+          "demand": 182.85714285714286,
+          "closed": 2538.8095238095225,
+          "served": 182.85714285714286,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 7,
+          "incoming": 91.66666666666667,
+          "demand": 342.8571428571429,
+          "closed": 2287.619047619046,
+          "served": 342.8571428571429,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 8,
+          "incoming": 91.66666666666667,
+          "demand": 457.1428571428571,
+          "closed": 1922.1428571428553,
+          "served": 457.1428571428571,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 9,
+          "incoming": 91.66666666666667,
+          "demand": 411.4285714285714,
+          "closed": 1602.3809523809507,
+          "served": 411.4285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 10,
+          "incoming": 91.66666666666667,
+          "demand": 274.2857142857143,
+          "closed": 1419.7619047619032,
+          "served": 274.2857142857143,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 11,
+          "incoming": 91.66666666666667,
+          "demand": 251.42857142857144,
+          "closed": 1259.9999999999986,
+          "served": 251.42857142857144,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 12,
+          "incoming": 91.66666666666667,
+          "demand": 297.1428571428571,
+          "closed": 1054.5238095238083,
+          "served": 297.1428571428571,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 13,
+          "incoming": 931.6666666666666,
+          "demand": 411.4285714285714,
+          "closed": 1574.7619047619035,
+          "served": 411.4285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 14,
+          "incoming": 91.66666666666667,
+          "demand": 457.1428571428571,
+          "closed": 1209.285714285713,
+          "served": 457.1428571428571,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 15,
+          "incoming": 91.66666666666667,
+          "demand": 365.7142857142857,
+          "closed": 935.238095238094,
+          "served": 365.7142857142857,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 16,
+          "incoming": 91.66666666666667,
+          "demand": 297.1428571428571,
+          "closed": 729.7619047619037,
+          "served": 297.1428571428571,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 17,
+          "incoming": 91.66666666666667,
+          "demand": 228.57142857142856,
+          "closed": 592.8571428571418,
+          "served": 228.57142857142856,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 18,
+          "incoming": 91.66666666666667,
+          "demand": 228.57142857142856,
+          "closed": 455.9523809523798,
+          "served": 228.57142857142856,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 19,
+          "incoming": 91.66666666666667,
+          "demand": 182.85714285714286,
+          "closed": 364.76190476190357,
+          "served": 182.85714285714286,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 20,
+          "incoming": 91.66666666666667,
+          "demand": 137.14285714285714,
+          "closed": 319.2857142857131,
+          "served": 137.14285714285714,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 21,
+          "incoming": 91.66666666666667,
+          "demand": 114.28571428571428,
+          "closed": 296.6666666666655,
+          "served": 114.28571428571428,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 22,
+          "incoming": 91.66666666666667,
+          "demand": 91.42857142857143,
+          "closed": 296.90476190476073,
+          "served": 91.42857142857143,
+          "unmet": 0,
+          "overflow": 0
+        },
+        {
+          "h": 23,
+          "incoming": 91.66666666666667,
+          "demand": 68.57142857142857,
+          "closed": 319.99999999999886,
+          "served": 68.57142857142857,
+          "unmet": 0,
+          "overflow": 0
+        }
+      ],
+      "totalIn": 3039.999999999998,
+      "totalDemand": 5120,
+      "totalServed": 5120,
+      "totalOverflow": 0,
+      "totalUnmet": 0,
+      "end": 319.99999999999886,
+      "residual": -6.821210263296962e-13,
+      "rain": 840
+    }
+  }
+}

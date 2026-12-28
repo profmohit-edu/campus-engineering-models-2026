@@ -1,0 +1,43 @@
+{
+  "prototype": "P02",
+  "entry_point": "index.html inline script executed under Node VM with mocked DOM/localStorage/downloads, event handlers invoked",
+  "environment": "Node v24.24.0",
+  "run_utc": "2026-12-28T09:39:25.633Z",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "Initial stock: 4 types, 1 reorder alert, 0 movements",
+      "result": "PASS"
+    },
+    {
+      "name": "Receipt of 6 raises balance 24→30",
+      "result": "PASS"
+    },
+    {
+      "name": "Issue of 22 lowers 30→8 and triggers reorder",
+      "result": "PASS"
+    },
+    {
+      "name": "Physical count 5 adjusts 8→5 and records −3 delta",
+      "result": "PASS"
+    },
+    {
+      "name": "Overissue of 6 from 5 rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Fractional issue rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Reload persists balance and ledger",
+      "result": "PASS"
+    },
+    {
+      "name": "CSV export includes all three movement deltas and balances",
+      "result": "PASS"
+    }
+  ],
+  "limits": "JavaScript integration tests with DOM simulation; not actual browser rendering, device accessibility or production validation. Browser screenshot still pending."
+}

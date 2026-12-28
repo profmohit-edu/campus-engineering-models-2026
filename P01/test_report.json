@@ -1,0 +1,35 @@
+{
+  "prototype": "P01",
+  "entry_point": "index.html inline script executed under Node VM with mocked DOM/localStorage/downloads, event handlers invoked",
+  "environment": "Node v24.24.0",
+  "run_utc": "2026-12-28T09:39:25.620Z",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "Default step-free route: 295 m, 3 segments",
+      "result": "PASS"
+    },
+    {
+      "name": "Any-path option finds shortest 280 m, via Admin",
+      "result": "PASS"
+    },
+    {
+      "name": "Closing Gate–Cafeteria forces 310 m step-free detour",
+      "result": "PASS"
+    },
+    {
+      "name": "Identical endpoints yield zero length",
+      "result": "PASS"
+    },
+    {
+      "name": "Undirected reverse route is 295 m",
+      "result": "PASS"
+    },
+    {
+      "name": "SVG contains all 6 landmark circles",
+      "result": "PASS"
+    }
+  ],
+  "limits": "JavaScript integration tests with DOM simulation; not actual browser rendering, device accessibility or production validation. Browser screenshot still pending."
+}
