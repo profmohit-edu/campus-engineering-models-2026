@@ -1,6 +1,5 @@
 # Campus Queue Capacity Simulator
 
-Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.
 
 **Academic year:** 2026–27. **Category:** Working model candidate.
 
@@ -24,13 +23,20 @@ Compare extra counter as a capacity planning scenario.
 90 customers over 120 minutes; 2 service counters; nominal service duration 4 min; wait target 10 min. Expected mean wait 29.24 min, P95 55.67 min, 74/90 beyond target, 59/90 finish within arrival window, clearance 182 min, utilization 98.9%.
 
 ## Automated checks
-Run `node test.js` in this directory. Six deterministic checks exercise the original script via a mocked DOM in Node. See test-results.json. generated-output.html is the static HTML capture of the calculated output, not a browser screenshot. Local Chromium was not executable; separate browser verification remains necessary.
+Run `node test.js` in this directory. Six deterministic checks exercise the original script via a mocked DOM in Node. See test-results.json. Node tests cover extracted logic; separate hosted Chrome demonstration results are documented below.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/M01/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/M01)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 6 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: 90 synthetic arrivals in 120 minutes, two counters: mean wait 29.24 min, P95 55.67 min, 74/90 beyond target. Three counters: mean wait 0.38 min.
-The source file SHA-256 is eb66816a190adb05c764894c1d8e6101fc7ff2c8793fd2df540cdafa0ac76b89. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| baseline | Default; Run model | Mean wait 29.24 min; P95 55.67 min; 74/90 missed target; 59/90 completed in 120 min; clearance 182.00 min; utilization 98.9%; +1 counter mean/P95 0.38/1.00 min. |
+| three counters | Change to 3 counters; Run model | Mean/P95 0.38/1.00 min; 0/90 misses; 88/90 completed; clearance 123.33 min; utilization 97.3%; fourth counter gives 0.00 mean/P95. |
+| single customer | 1 arrival, 2 counters; Run model | Mean/P95 0.00/0.00 min; no misses; 1/1 complete; clearance 4.00 min; utilization 1.7% (=4/(2×120)). |
+| invalid arrivals | 0 arrivals; Run model | Invalid Customers arriving (range 1–500, integer). No valid result. Correct inputs and run again. |
 
-
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

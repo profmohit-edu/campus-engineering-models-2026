@@ -1,6 +1,5 @@
 # Cloud Backup Recovery Reliability Simulator
 
-Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.
 
 **Academic year:** 2026–27. **Category:** Working model candidate.
 
@@ -24,13 +23,20 @@ With defaults, 14/32 satisfy both targets (local or cloud available; offline exc
 Local/cloud/offline copy ages 2/6/24 hours; restore durations 25/55/120 minutes; RTO 90 minutes; RPO 8 hours. Expected 32 scenarios, 23 with any viable restore path, and 14 meeting both targets.
 
 ## Automated checks
-Run `node test.js` in this directory. Six deterministic checks exercise the original script via a mocked DOM in Node. See test-results.json. generated-output.html is the static HTML capture of the calculated output, not a browser screenshot. Local Chromium was not executable; separate browser verification remains necessary.
+Run `node test.js` in this directory. Six deterministic checks exercise the original script via a mocked DOM in Node. See test-results.json. Node tests cover extracted logic; separate hosted Chrome demonstration results are documented below.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/M02/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/M02)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 6 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: Default demonstration: 23/32 combinations had a viable restore path; 14/32 satisfied both targets. All failures produced no path.
-The source file SHA-256 is 550d6c26453b5488e1cce9a44ff001020310afbab8270bf59f646d9549117c65. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| baseline | Defaults; Run model | 23 of 32 scenarios viable, 14 satisfy both targets; selected Local 8, Cloud 6, Offline 9, No path 9. |
+| relaxed targets | RTO 120 min; RPO 24 h | 23/32 viable and 23/32 both targets met; Offline under Site+WAN meets threshold exactly (120 min, 24 h). |
+| strict targets | RTO 1 min; RPO 0 h | 23/32 viable but 0/32 both targets met; all selected paths miss both RTO and RPO; 9 have no path. |
+| invalid target | RTO 0 min | Invalid Recovery time target (minutes) (range 1–720). No valid result. |
 
-
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

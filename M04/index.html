@@ -14,7 +14,7 @@
 <label>Conservation (%)<input type="number" id="save" min="0" max="100" step="1" value="20" required><span>Uniform demand reduction</span></label>
 </div><div class="actions"><button type="submit">Run comparison</button><button type="button" id="reset" class="secondary">Reset demo</button></div><p role="alert" id="error" class="error"></p></form>
 <div class="formula"><strong>Model assumptions</strong><p>At each hourly step, incoming supply and rain capture enter the tank first. Overflow is removed, then demand is served from stored water. The remaining volume becomes the next hour's opening stock.</p><p><b>Rain capture (L)</b> = rainfall (mm) × area (m²) × efficiency. The fixed demand shape peaks at morning and afternoon.</p><p>Planning illustration only. This does not model hydraulic pressure, water quality, evaporation or observed campus demand.</p></div></section>
-<section><div class="metrics">
+<section id="results"><div class="metrics">
 <div><small>Baseline unmet demand</small><b id="bUnmet"></b><span id="bService"></span></div>
 <div><small>Conservation unmet</small><b id="sUnmet"></b><span id="sService"></span></div>
 <div><small>Unmet avoided</small><b id="avoid"></b><span id="capture"></span></div>
@@ -58,10 +58,12 @@ function render(c) {
 function run(){
  const c={};for(const k of ['cap','init','demand','recharge','rain','area','eff','rainhour','save'])c[k]=$ (k).valueAsNumber;
  if(Object.values(c).some(v=>!Number.isFinite(v))||!$('scenario').checkValidity()||c.init>c.cap){
-  $('error').textContent='Use valid values: initial volume must not exceed capacity.';return false;
+  $('error').textContent='Use valid values: initial volume must not exceed capacity.';$('results').hidden=true;return false;
  }
- $('error').textContent='';render(c);return true;
+ $('error').textContent='';$('results').hidden=false;render(c);return true;
 }
+$('scenario').addEventListener('input',()=>{$('results').hidden=true;$('error').textContent='Inputs changed. Run the model again to calculate results.';});
+$('scenario').addEventListener('invalid',()=>{$('results').hidden=true;$('error').textContent='Enter valid values before running the model.';},true);
 $('scenario').addEventListener('submit',e=>{e.preventDefault();run()});
 $('reset').addEventListener('click',()=>{$('scenario').reset();run()});
 run();

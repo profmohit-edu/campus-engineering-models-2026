@@ -1,0 +1,31 @@
+{
+  "id": "M03",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/M03/index.html",
+  "checks": [
+    {
+      "function": "baseline",
+      "action": "Defaults; Run model",
+      "observed": "Optimized ₹238.64; 23.66 kWh; first feasible ₹297.44; reduction 19.8%; 24 complete combinations.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "shorter sessions",
+      "action": "1-hour sessions; unchanged groups and tariffs",
+      "observed": "Optimized ₹119.32; 11.83 kWh; first feasible ₹148.72; identical 19.8% reduction; same lab assignments.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "infeasible",
+      "action": "Both morning groups require 60 seats",
+      "observed": "No feasible schedule: morning demand cannot fit simultaneous classes in distinct rooms.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "invalid seats",
+      "action": "Group A requires 0 seats",
+      "observed": "Invalid Group A morning seats required (range 1–60, integer). No valid result.",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

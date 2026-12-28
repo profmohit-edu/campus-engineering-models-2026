@@ -1,0 +1,31 @@
+{
+  "id": "M04",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/M04/index.html",
+  "checks": [
+    {
+      "function": "baseline",
+      "action": "Defaults; Run comparison",
+      "observed": "Rain capture 840 L; unmet 966 L baseline, 0 L conserved; closing 6 vs 320 L; zero overflow. Mass residual < 1.2e-12 L.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "no conservation",
+      "action": "Conservation 0%; no other change",
+      "observed": "0% conservation: both unmet 966 L, both close at 6 L, 0 L avoided; same 840 L capture.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "no rain",
+      "action": "Rainfall 0 mm, conservation 20%",
+      "observed": "No rain: 0 L capture, 1806 L vs 543 L unmet, 1263 L avoided; closing 6 vs 23 L; zero overflow.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "invalid initial",
+      "action": "Initial volume 5000 L > capacity 4000 L",
+      "observed": "Initial release reproduced a validation warning with stale output still shown. This release includes an explicit hide-on-change/invalid-input correction; verify by re-running the case.",
+      "initial_browser_status": "FIX REQUIRED IN INITIAL RELEASE"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

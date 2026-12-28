@@ -1,7 +1,6 @@
 # Accessible Campus Route Planner
 **P01 | Software prototype | AY 2026–27**
 
-Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.
 
 ## Purpose
 A graph-based route-planning interface demonstrates how explicit accessibility constraints and a temporary path closure can change the recommended route. The fictional map has six landmarks and nine undirected links. Each link stores length in metres and whether the link is a stair segment. This is not a campus deployment.
@@ -26,11 +25,18 @@ Dijkstra shortest-path algorithm with non-negative lengths, using an undirected 
 ## Limitations
 Synthetic landmarks and lengths only; no GPS, surveying, navigation, slope/surface or lift checks, real-time closures, or certified accessible paths. One closure can be selected simultaneously. Users should not rely on this demonstration for physical navigation.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/P01/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/P01)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 6 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: Gate to Lab step-free default: 295 m/3 links. Closing Gate-Cafeteria recalculated a 310 m/4-link route via Admin.
-The source file SHA-256 is fbb450eddf3bf9ff7ada5df6d0cd7d24fa60d24d670eaa521d60ccd47e501f00. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| Step-free baseline | Gate to Lab, step-free only, no closure | 295 m; Gate → Cafeteria → Lawn → Lab |
+| Closure reroute | Close Gate ↔ Cafeteria; calculate | 310 m; Gate → Admin |
+| Stair-tolerant shorter route | Allow any marked path; no closure | 280 m; Gate → Admin → Lab |
+| Same start/destination | Gate to Gate | 0 m |
 
-
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

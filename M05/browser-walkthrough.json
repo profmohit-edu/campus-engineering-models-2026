@@ -1,0 +1,31 @@
+{
+  "id": "M05",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/M05/index.html",
+  "checks": [
+    {
+      "function": "baseline",
+      "action": "100 Mbps default demand 195 Mbps and weights",
+      "observed": "195 Mbps demand on 100 Mbps; 100% utilization; 4/5 targets both; fairness 0.857 equal vs 0.783 weighted; weighted allocation [40,15,15,15,15].",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "no congestion",
+      "action": "Capacity 250 Mbps; same clients",
+      "observed": "250 Mbps capacity, 195 Mbps demand; 78% utilization; 5/5 targets each; fairness 1.000 both; 55 Mbps unused.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "high congestion",
+      "action": "Capacity 50 Mbps; same clients",
+      "observed": "50 Mbps capacity; 145 Mbps oversubscription; 100% used; 2/5 targets each; fairness 0.764 equal vs 0.556 weighted.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "invalid target",
+      "action": "Video target 41 Mbps > 40 Mbps demand",
+      "observed": "Initial release reproduced a validation warning with stale output still shown. This release includes an explicit hide-on-change/invalid-input correction; verify by re-running the case.",
+      "initial_browser_status": "FIX REQUIRED IN INITIAL RELEASE"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

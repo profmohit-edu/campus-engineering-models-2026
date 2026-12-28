@@ -1,7 +1,6 @@
 # Data Retention & Consent Ledger
 **P03 | Software prototype | AY 2026–27**
 
-Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.
 
 ## Purpose
 Demonstrate a purpose-scoped consent register, date-dependent expiry assessment, recorded withdrawal events, and export of record history. Participant codes must use the fictional DEMO-### pattern. No genuine personal data is needed or should be entered.
@@ -26,11 +25,19 @@ Record fields: unique demonstration record ID, fictional participant code, enume
 ## Limitations
 Not a compliance system, no real consent collection, consent/legal basis assessment, human identity verification, automatic deletion, encryption, tamper evidence, authentication, access controls or multi-user synchronization. Browser storage and event history can be manipulated or deleted. Dates use UTC days, not precise high-resolution consent status at an arbitrary time within that day. The rendered event table shows at most 100 entries; export retains all entries from current local state. No claims of regulatory compliance are made.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/P03/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/P03)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 8 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: Registration and subsequent revocation recorded. Final state: one active, one expired and two revoked records.
-The source file SHA-256 is 8905b87067da962e9b956c2c3eb7077e01a2279fa530274afe2a90e14ee9262e. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| Fictional baseline | Reset fictional records | DEMO-001 Course feedback; DEMO-002 Research survey; DEMO-003 Newsletter |
+| New consent registered | Register DEMO-004 for Course feedback | DEMO-004 Course feedback; R004 REGISTER |
+| Duplicate rejected | Register same active code and purpose again | An active record already exists for this code and purpose. |
+| Revocation preserved | Revoke DEMO-004 | DEMO-004 Course feedback 2027-02-26 Revoked; R004 REVOKE; R004 REGISTER |
+| Future date expiry | Evaluate as of 2027-03-01 | DEMO-001 Course feedback 2027-01-27 Expired; DEMO-004 Course feedback 2027-02-26 Revoked |
 
-
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

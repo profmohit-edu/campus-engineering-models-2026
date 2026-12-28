@@ -1,8 +1,6 @@
 # M05 · Broadband Network Fairness & QoS Allocation Model
 **Category:** Working Model · Academic year 2026–27
 
-**Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.**
-No institutional deployment or recognition is asserted.
 
 ## Purpose
 Interactive deterministic model for comparing equal-weight and weighted max-min demand-capped bandwidth allocation under contention. Enter capacity, requested rates, target service rates, priority weights; compute per-client allocations, total utilization, target attainment, and demand-normalized fulfilment fairness.
@@ -32,11 +30,21 @@ Run `node test_model_node.js`. The test executes the actual embedded UI script u
 ## Limitations
 Synthetic steady-state link sharing; no packet queuing, delay, jitter, retransmissions, admission control, TCP dynamics, network topology, real traffic traces or empirical QoS guarantee. Service targets are illustrative and priority weights are user-provided.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/M05/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/M05)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 17 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: 100 Mbps link; 195 Mbps requested. Both methods used 100% capacity and met 4/5 client targets, with fairness 0.857 vs 0.783.
-The source file SHA-256 is 776533d6e5235934a6596f5664d99694ed6f60c5474a0327c3fa7dd999c662d6. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| baseline | 100 Mbps default demand 195 Mbps and weights | 195 Mbps demand on 100 Mbps; 100% utilization; 4/5 targets both; fairness 0.857 equal vs 0.783 weighted; weighted allocation [40,15,15,15,15]. |
+| no congestion | Capacity 250 Mbps; same clients | 250 Mbps capacity, 195 Mbps demand; 78% utilization; 5/5 targets each; fairness 1.000 both; 55 Mbps unused. |
+| high congestion | Capacity 50 Mbps; same clients | 50 Mbps capacity; 145 Mbps oversubscription; 100% used; 2/5 targets each; fairness 0.764 equal vs 0.556 weighted. |
+| invalid target | Video target 41 Mbps > 40 Mbps demand | Initial release reproduced a validation warning with stale output still shown. This release includes an explicit hide-on-change/invalid-input correction; verify by re-running the case. |
 
+### Validation correction in this release
+Results are hidden as soon as inputs are changed, the form is invalid, or scenario validation rejects an input. Results reappear only after successful calculation/reset. Numeric algorithms are unchanged. The focused Node component checks still pass. The initial release flaw and the retest are documented separately in the proof evidence.
 
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

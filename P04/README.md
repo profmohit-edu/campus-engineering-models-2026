@@ -1,6 +1,5 @@
 # CircuTrace — Repair & E-Waste Chain-of-Custody Tracker
 **Category:** Prototype | AY 2026–27 | Version 1.0
-Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.
 
 ## Problem and functional workflow
 Laboratory and office assets may pass through stores, repair benches and recycling handover. The prototype maintains a serial-numbered inventory and an ordered event history to make those transitions visible. It is separate from the previous 12 projects because its domain is circular asset management and e-waste traceability rather than cybersecurity analysis, economics teaching, mentoring or research monitoring.
@@ -15,15 +14,22 @@ Open index.html in a modern browser (or serve the folder with a local static ser
 Standalone HTML, CSS and JavaScript; in-browser data only. Serial normalization, duplicate rejection and a finite-state workflow are implemented; movement history is appended rather than edited through the interface. Each event stores from, to, event, state, time, reason and serial. Browser storage enables reload persistence; the CSV export escapes delimiter characters and mitigates leading formula prefixes.
 
 ## Evaluation and limits
-Logic tests exercise 6 concrete assertions against extracted functions from the app (run node test_logic.cjs); logic-tests.txt contains results. A Playwright end-to-end test script (test_browser.py) is supplied but Chromium was not installed as a usable binary in the local testing runtime. Browser screenshots and end-to-end verification, if later available, must be separately captured and documented. This prototype uses fictional assets only. No authoritative chain-of-custody verification, licensed recycler verification, authenticated multi-user workflow, tamper-evident archive, waste-management compliance or real disposal is established. Local storage can be altered outside the app; no actual external database or live URL is claimed.
+Logic tests exercise 6 concrete assertions against extracted functions from the app (run node test_logic.cjs); logic-tests.txt contains results. A Playwright end-to-end test script (test_browser.py) is supplied but Chromium was not installed as a usable binary in the local testing runtime. Hosted browser workflow verification is documented below. This prototype uses fictional assets only. No authoritative chain-of-custody verification, licensed recycler verification, authenticated multi-user workflow, tamper-evident archive, waste-management compliance or real disposal is established. Local storage can be altered outside the app; no external database is used; the live static demo is linked below.
 
 Faculty review, confirmation of contribution and any institutional submission remain pending.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/P04/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/P04)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 6 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: Four assets tracked: one awaiting repair, two in service/reused and one recorded as recycled; nine events displayed.
-The source file SHA-256 is 3e0a7768c12c75dedd80fb0b9a05ffd79edcddb9353d0e0218ec2cdeb6ec6138. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| Fictional asset inventory | Load fictional demonstration | MON-008 Monitor Repair bench Repair; SW-023 Network switch Demo recycler Recycled |
+| Return repaired monitor to service | MON-008 returned to Lab 1 after bench test | MON-008 Monitor Lab 1 Reused; MON-008 · Return to service → Reused; QA bench test completed |
+| Closed recycled asset cannot move | Attempt to transfer SW-023 after recycling | Recycled assets are closed; new movements are blocked.; Saved locally · 10 recorded events |
+| Persisted repaired asset and custody | Reload hosted application | MON-008 Monitor Lab 1 Reused; MON-008 · Return to service → Reused |
 
-
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.

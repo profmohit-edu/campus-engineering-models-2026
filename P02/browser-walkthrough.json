@@ -1,0 +1,43 @@
+{
+  "id": "P02",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/P02/index.html",
+  "checks": [
+    {
+      "function": "Reset fictional inventory",
+      "action": "Reset demonstration data",
+      "observed": "Water bottles 24 12 Available; Blankets 8 8 Reorder alert",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Receive stock",
+      "action": "Water bottles +6, reference QA-001",
+      "observed": "Water bottles 30 12 Available; QA-001 replenishment",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Issue stock",
+      "action": "Issue 22 water bottles",
+      "observed": "Water bottles 8 12 Reorder alert; QA-002 issue",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Reconcile physical stock",
+      "action": "Reconcile counted 5 instead of 8",
+      "observed": "Water bottles 5 12 Reorder alert; QA-003 physical count; Reconcile -3 5",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Invalid issue rejected",
+      "action": "Issue 6 units with only 5 on hand",
+      "observed": "Movement rejected: balance would be outside allowed range.; Water bottles 5 12 Reorder alert",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Browser persistence",
+      "action": "Reload after saving movement ledger",
+      "observed": "QA-003 physical count; Water bottles 5 12 Reorder alert",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

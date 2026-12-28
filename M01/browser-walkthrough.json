@@ -1,0 +1,31 @@
+{
+  "id": "M01",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/M01/index.html",
+  "checks": [
+    {
+      "function": "baseline",
+      "action": "Default; Run model",
+      "observed": "Mean wait 29.24 min; P95 55.67 min; 74/90 missed target; 59/90 completed in 120 min; clearance 182.00 min; utilization 98.9%; +1 counter mean/P95 0.38/1.00 min.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "three counters",
+      "action": "Change to 3 counters; Run model",
+      "observed": "Mean/P95 0.38/1.00 min; 0/90 misses; 88/90 completed; clearance 123.33 min; utilization 97.3%; fourth counter gives 0.00 mean/P95.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "single customer",
+      "action": "1 arrival, 2 counters; Run model",
+      "observed": "Mean/P95 0.00/0.00 min; no misses; 1/1 complete; clearance 4.00 min; utilization 1.7% (=4/(2×120)).",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "invalid arrivals",
+      "action": "0 arrivals; Run model",
+      "observed": "Invalid Customers arriving (range 1–500, integer). No valid result. Correct inputs and run again.",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "P04",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/P04/index.html",
+  "checks": [
+    {
+      "function": "Fictional asset inventory",
+      "action": "Load fictional demonstration",
+      "observed": "MON-008 Monitor Repair bench Repair; SW-023 Network switch Demo recycler Recycled",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Return repaired monitor to service",
+      "action": "MON-008 returned to Lab 1 after bench test",
+      "observed": "MON-008 Monitor Lab 1 Reused; MON-008 · Return to service → Reused; QA bench test completed",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Closed recycled asset cannot move",
+      "action": "Attempt to transfer SW-023 after recycling",
+      "observed": "Recycled assets are closed; new movements are blocked.; Saved locally · 10 recorded events",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Persisted repaired asset and custody",
+      "action": "Reload hosted application",
+      "observed": "MON-008 Monitor Lab 1 Reused; MON-008 · Return to service → Reused",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

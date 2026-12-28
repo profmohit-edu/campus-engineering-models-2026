@@ -1,0 +1,31 @@
+{
+  "id": "M02",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/M02/index.html",
+  "checks": [
+    {
+      "function": "baseline",
+      "action": "Defaults; Run model",
+      "observed": "23 of 32 scenarios viable, 14 satisfy both targets; selected Local 8, Cloud 6, Offline 9, No path 9.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "relaxed targets",
+      "action": "RTO 120 min; RPO 24 h",
+      "observed": "23/32 viable and 23/32 both targets met; Offline under Site+WAN meets threshold exactly (120 min, 24 h).",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "strict targets",
+      "action": "RTO 1 min; RPO 0 h",
+      "observed": "23/32 viable but 0/32 both targets met; all selected paths miss both RTO and RPO; 9 have no path.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "invalid target",
+      "action": "RTO 0 min",
+      "observed": "Invalid Recovery time target (minutes) (range 1–720). No valid result.",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "P03",
+  "live_url": "https://profmohit-edu.github.io/campus-engineering-models-2026/P03/index.html",
+  "checks": [
+    {
+      "function": "Fictional baseline",
+      "action": "Reset fictional records",
+      "observed": "DEMO-001 Course feedback; DEMO-002 Research survey; DEMO-003 Newsletter",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "New consent registered",
+      "action": "Register DEMO-004 for Course feedback",
+      "observed": "DEMO-004 Course feedback; R004 REGISTER",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Duplicate rejected",
+      "action": "Register same active code and purpose again",
+      "observed": "An active record already exists for this code and purpose.",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Revocation preserved",
+      "action": "Revoke DEMO-004",
+      "observed": "DEMO-004 Course feedback 2027-02-26 Revoked; R004 REVOKE; R004 REGISTER",
+      "initial_browser_status": "PASS"
+    },
+    {
+      "function": "Future date expiry",
+      "action": "Evaluate as of 2027-03-01",
+      "observed": "DEMO-001 Course feedback 2027-01-27 Expired; DEMO-004 Course feedback 2027-02-26 Revoked",
+      "initial_browser_status": "PASS"
+    }
+  ],
+  "note": "Initial-release hosted browser observations; later fix explicitly identified where applicable. See repository history and proof package for final retest."
+}

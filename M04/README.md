@@ -1,8 +1,6 @@
 # M04 · Water Tank Demand & Conservation Simulator
 **Category:** Working Model · Academic year 2026–27
 
-**Prepared for Prof. Mohit Tiwari — AI-assisted development, faculty validation pending.**
-No institutional deployment or recognition is asserted.
 
 ## Purpose
 An interactive, deterministic 24-hour campus infrastructure planning model. Given a finite water tank, opening stock, daily demand, uniform expected supply, rainfall catchment, event hour, capture efficiency and a demand-reduction intervention, it calculates storage, service deficits and overflow for a baseline and paired scenario.
@@ -28,11 +26,21 @@ Run `node test_model_node.js`. The test executes the application's actual embedd
 ## Limitations
 Hourly lumped balance, not a hydraulic network or water-quality assessment. Fixed arbitrary demand shape, uniform supply, single rainfall event, no evaporation/leaks, no weather forecasts or verified actual institution planning data. Results are illustrative, not evidence of realized water savings.
 
+## Live demonstration and provenance
+- [Open the working application](https://profmohit-edu.github.io/campus-engineering-models-2026/M04/index.html)
+- [Repository and history](https://github.com/profmohit-edu/campus-engineering-models-2026/tree/main/M04)
+- **Implementation:** AI-assisted software; faculty contact Prof. Mohit Tiwari. Synthetic demonstration data. No field validation or institutional adoption is asserted.
+- **Automated component verification:** 22 checks passed. Component checks and hosted functional trials are separate.
 
-## Managed browser demonstration (28 December 2026)
-The actual HTML entry point was opened through the local managed Sites preview in Chrome. The browser-proof.jpg file is the direct browser capture. Observed: 6,400 L baseline demand, 840 L captured rain: 966 L unmet without conservation vs 0 L with 20% conservation; closing stock 6 vs 320 L.
-The source file SHA-256 is 1f7934dd2c01017e0c4666dbcc77f68244bbcce21bd706dc918d96a23ddc1c80. No remote publication or institutional acceptance is claimed.
+## Functional browser walkthrough (28 December 2026)
+| Function / scenario | Input or action | Observed result |
+|---|---|---|
+| baseline | Defaults; Run comparison | Rain capture 840 L; unmet 966 L baseline, 0 L conserved; closing 6 vs 320 L; zero overflow. Mass residual < 1.2e-12 L. |
+| no conservation | Conservation 0%; no other change | 0% conservation: both unmet 966 L, both close at 6 L, 0 L avoided; same 840 L capture. |
+| no rain | Rainfall 0 mm, conservation 20% | No rain: 0 L capture, 1806 L vs 543 L unmet, 1263 L avoided; closing 6 vs 23 L; zero overflow. |
+| invalid initial | Initial volume 5000 L > capacity 4000 L | Initial release reproduced a validation warning with stale output still shown. This release includes an explicit hide-on-change/invalid-input correction; verify by re-running the case. |
 
+### Validation correction in this release
+Results are hidden as soon as inputs are changed, the form is invalid, or scenario validation rejects an input. Results reappear only after successful calculation/reset. Numeric algorithms are unchanged. The focused Node component checks still pass. The initial release flaw and the retest are documented separately in the proof evidence.
 
-## Release evidence
-The local browser demonstration was checked on 28 December 2026. The source is AI-assisted, intended for faculty review, and not a certified system or a field-validated institutional implementation. See the suite README for the live link and test instructions.
+Use the corresponding screenshot proof PDF and source evidence register to inspect actual browser states. No personal or student information is used.
