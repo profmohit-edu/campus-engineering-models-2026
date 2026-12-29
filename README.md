@@ -19,6 +19,11 @@ Ten independent browser-based educational engineering demonstrations: five compu
 | P04 | Prototype | [CircuTrace - Repair and E-Waste Chain-of-Custody Tracker](https://profmohit-edu.github.io/campus-engineering-models-2026/P04/index.html) | [P04/README.md](P04/README.md) | 6 |
 | P05 | Prototype | [DocReady - Accessible Document Readiness Checker](https://profmohit-edu.github.io/campus-engineering-models-2026/P05/index.html) | [P05/README.md](P05/README.md) | 7 |
 
+## Before your demo
+
+- Guide: [Final-Year Project Demo Checklist for CSE Students](https://mymindd.blogspot.com/2026/12/final-year-project-demo-checklist-for.html)
+- Tutorials: [TechMindd on YouTube](https://www.youtube.com/channel/UCUYy2H-04Y4FblynNpCrC_w)
+
 ## Reproduction
 Use the direct live URL. For offline/local use, clone the repository and run `python3 -m http.server 8000` from its root. Open localhost:8000 and select the project. Each project README includes method, test commands, expected outputs, constraints and step-by-step functional scenarios.
 
