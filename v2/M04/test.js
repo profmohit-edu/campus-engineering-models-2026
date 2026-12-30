@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'), M=require('./model.js'), results=[];
+function test(n,fn){try{fn();results.push({name:n,status:'PASS'})}catch(e){results.push({name:n,status:'FAIL',error:e.message});process.exitCode=1}}
+const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+const d=M.defaults(),r=M.compare(d),a=r.baseline.totals,b=r.combined.totals;
+test('default expected daily counts and four-scenario totals',()=>{assert.equal(r.options.length,4);for(const o of r.options){assert.equal(o.result.daily.length,7);assert.equal(o.result.hourly.length,168)}near(a.demand,39500);near(a.supply,28000);near(a.rain,2415);near(a.unmet,7429.84669555882);near(b.unmet,550.4607428667846);near(b.closing,1555.4911664914314);assert.equal(r.recommendation,'Combined intervention')});
+test('independent hourly mass conservation, running opening balance and bounds',()=>{
+ for(const o of r.options){let stock=d.initial,sumLoss=0,sumDemand=0;for(const x of o.result.hourly){near(x.opening,stock);near(x.opening+x.supply+x.rain-x.overflow-x.leak-x.served,x.closing);near(x.served+x.unmet,x.demand);assert.ok(x.closing>=0&&x.closing<=d.capacity);assert.ok(x.overflow>=0&&x.leak>=0&&x.unmet>=0);stock=x.closing;sumLoss+=x.leak;sumDemand+=x.demand;}near(sumLoss,o.result.totals.leak);near(sumDemand,o.result.totals.demand);near(stock,o.result.totals.closing);near(o.result.totals.residual,0)}
+});
+test('simple no-demand, no-rain and no-leak analytical balance',()=>{const x=M.defaults();x.capacity=1000;x.initial=100;x.leak=0;x.days.forEach(z=>{z.demand=0;z.supply=120;z.rain=0});const y=M.simulate(x);near(y.totals.closing,940);near(y.totals.leak,0);near(y.totals.unmet,0);near(y.totals.overflow,0)});
+test('analytical stock-proportional leakage recurrence',()=>{const x=M.defaults();x.initial=1000;x.capacity=1000;x.leak=24;x.days.forEach(z=>{z.demand=0;z.supply=0;z.rain=0});const y=M.simulate(x);near(y.totals.closing,1000*.99**168);near(y.totals.leak,1000-y.totals.closing);const z=M.simulate(x,0,100);near(z.totals.closing,1000);near(z.totals.leak,0)});
+test('overflow and rain capture correctly bounded',()=>{const x=M.defaults();x.capacity=100;x.initial=100;x.leak=0;x.area=10;x.capture=50;x.days.forEach(z=>{z.demand=0;z.supply=0;z.rain=0});x.days[0].rain=10;const y=M.simulate(x);near(y.totals.rain,50);near(y.totals.overflow,50);near(y.totals.closing,100)});
+test('empty tank, zero supply, positive demand',()=>{const x=M.defaults();x.initial=0;x.days.forEach(z=>{z.supply=0;z.rain=0});const y=M.simulate(x);near(y.totals.unmet,y.totals.demand);near(y.totals.served,0);near(y.totals.closing,0)});
+test('zero intervention exactly reproduces baseline',()=>{const x=M.defaults();x.conservation=0;x.repair=0;const y=M.compare(x);assert.deepEqual(y.baseline,y.combined)});
+test('dry week reports expected deficits and zero capture',()=>{const x=M.defaults();x.days.forEach(z=>z.rain=0);const y=M.compare(x);near(y.baseline.totals.rain,0);near(y.baseline.totals.unmet,9777.847294702724);near(y.combined.totals.unmet,2594.312648813172)});
+test('high leakage scenario expected outputs',()=>{const x=M.defaults();x.leak=30;const y=M.compare(x);near(y.baseline.totals.leak,1395.439560133816);near(y.combined.totals.leak,713.6274349052085);near(y.combined.totals.unmet,884.3969760252685)});
+test('conservation reduces demand exactly 20%',()=>near(b.demand,a.demand*.8));
+test('invalid input, date order and rainfall hour rejected',()=>{const x=M.defaults();x.initial=x.capacity+1;assert.throws(()=>M.compare(x),/Opening water/);x.initial=0;x.days[0].hour=24;assert.throws(()=>M.compare(x),/Rain hour/);x.days[0].hour=13;x.days[0].day='Fri';assert.throws(()=>M.compare(x),/Monday/);});
+test('daily CSV export contains 28 rows and a header',()=>{const out=M.exportCsv(r);assert.equal(out.split('\r\n').length,29);assert.match(out,/"Baseline","Mon",2400\.000000/);assert.match(out,/"Combined intervention","Sun"/)});
+console.log(JSON.stringify({passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,tests:results},null,2));

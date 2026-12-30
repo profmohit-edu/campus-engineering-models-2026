@@ -1,0 +1,1 @@
+{"name":"SupplyTrack Fictional Inventory V2","short_name":"SupplyTrack","description":"Local-only educational supply inventory demo","start_url":"./index.html","scope":"./","display":"standalone","orientation":"any","background_color":"#eff5f7","theme_color":"#0b2340","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

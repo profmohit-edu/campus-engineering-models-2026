@@ -1,0 +1,31 @@
+{
+  "type": "DOM fixture wiring smoke; no browser rendering",
+  "total": 6,
+  "passed": 6,
+  "tests": [
+    {
+      "name": "App defaults and baseline rendered",
+      "passed": true
+    },
+    {
+      "name": "Disaster preset runs actual drill and timeline",
+      "passed": true
+    },
+    {
+      "name": "All failure preset has no path and no timeline",
+      "passed": true
+    },
+    {
+      "name": "Matrix filter and CSV trigger wired",
+      "passed": true
+    },
+    {
+      "name": "Budget edit hides stale results then updates",
+      "passed": true
+    },
+    {
+      "name": "Invalid RTO rejected; reset restores baseline",
+      "passed": true
+    }
+  ]
+}

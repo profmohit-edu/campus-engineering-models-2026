@@ -1,0 +1,23 @@
+const L=require('./core.js'),assert=require('node:assert/strict');
+(async()=>{let passed=[],fixture='2026-12-30',at=fixture+'T12:00:00.000Z',e=await L.seed(fixture),v=await L.verify(e);function check(n,f){f();passed.push(n)}async function ach(n,f){await f();passed.push(n)}
+check('seed has eight events and four records',()=>{assert.equal(e.length,8);assert.equal(v.records.length,4);assert.ok(v.ok)});
+check('baseline distinct statuses and alerts',()=>{assert.deepEqual(v.records.map(r=>L.evaluate(r,fixture).status),['Active','Expired','Revoked','Pending']);assert.deepEqual(v.records.map(r=>L.evaluate(r,fixture).alert),['Expiry within 14d','Retention within 14d','No alert','No alert'])});
+await ach('requester cannot approve',()=>assert.rejects(L.append(e,{kind:'APPROVE',role:'requester',recordId:'R004',reason:'Wrong role'},at),/Reviewer/));
+await ach('reviewer cannot request',()=>assert.rejects(L.append(e,{kind:'REQUEST',role:'reviewer',recordId:'R005',code:'DEMO-005',purpose:'Course feedback',expiry:'2027-02-28',retention:'2027-03-30',reason:'Wrong role'},at),/Requester/));
+await ach('reviewer approves pending',async()=>{e=await L.append(e,{kind:'APPROVE',role:'reviewer',recordId:'R004',reason:'Review accepted'},at);v=await L.verify(e);assert.equal(e.length,9);assert.equal(L.stateOf(v.records[3],fixture),'Active')});
+await ach('duplicate approval rejected',()=>assert.rejects(L.append(e,{kind:'APPROVE',role:'reviewer',recordId:'R004',reason:'Repeat'},at),/pending/));
+await ach('duplicate active code purpose rejected',()=>assert.rejects(L.append(e,{kind:'REQUEST',role:'requester',recordId:'R005',code:'DEMO-004',purpose:'Lab usability study',expiry:'2027-02-28',retention:'2027-03-30',reason:'Repeat'},at),/already exists/));
+await ach('retention precedes expiry rejected',()=>assert.rejects(L.append(e,{kind:'REQUEST',role:'requester',recordId:'R005',code:'DEMO-005',purpose:'Course feedback',expiry:'2027-02-28',retention:'2027-02-10',reason:'Bad date'},at)));
+await ach('real identifiers rejected',()=>assert.rejects(L.append(e,{kind:'REQUEST',role:'requester',recordId:'R005',code:'Real Person',purpose:'Course feedback',expiry:'2027-02-28',retention:'2027-03-30',reason:'Bad identifier'},at),/fictional/));
+await ach('requester records new pending consent',async()=>{e=await L.append(e,{kind:'REQUEST',role:'requester',recordId:'R005',code:'DEMO-005',purpose:'Course feedback',expiry:'2027-02-28',retention:'2027-03-30',reason:'Synthetic test'},at);v=await L.verify(e);assert.equal(v.records[4].state,'Pending');assert.equal(e.length,10)});
+await ach('steward revoke',async()=>{e=await L.append(e,{kind:'REVOKE',role:'steward',recordId:'R004',reason:'Withdrawal'},at);v=await L.verify(e);assert.equal(L.stateOf(v.records[3],fixture),'Revoked');assert.equal(e.length,11)});
+await ach('not-due disposition rejected',()=>assert.rejects(L.append(e,{kind:'DISPOSE_REVIEW',role:'steward',recordId:'R002',reason:'Retention review'},at),/not arrived/));
+await ach('retention due on future as-of',async()=>assert.equal(L.evaluate(v.records[1],'2027-01-04').alert,'Retention due'));
+await ach('record due review marker only',async()=>{e=await L.append(e,{kind:'DISPOSE_REVIEW',role:'steward',recordId:'R002',reason:'Synthetic review'},'2027-01-04T12:00:00.000Z');v=await L.verify(e);assert.equal(L.evaluate(v.records[1],'2027-01-04').alert,'Disposition reviewed');assert.equal(v.records.length,5)});
+await ach('changed copied payload detected at event 1',async()=>{let copy=JSON.parse(JSON.stringify(e));copy[0].action.reason+=' edited';let result=await L.verify(copy);assert.equal(result.ok,false);assert.equal(result.at,1);assert.ok((await L.verify(e)).ok)});
+await ach('removed internal event detected',async()=>{let copy=e.filter((_,i)=>i!==1);assert.equal((await L.verify(copy)).ok,false)});
+await ach('wrong hash detected',async()=>{let copy=JSON.parse(JSON.stringify(e));copy.at(-1).hash='0'.repeat(64);assert.equal((await L.verify(copy)).ok,false)});
+await ach('as-of date does not add events',async()=>{let n=e.length;v.records.map(r=>L.evaluate(r,'2027-05-01'));assert.equal(e.length,n)});
+check('CSV exact rows and valid JSON history',()=>{assert.equal(L.exportCSV(v.records,fixture).trim().split('\r\n').length,6);assert.deepEqual(JSON.parse(JSON.stringify(e)),e)});
+console.log(JSON.stringify({passed:passed.length,failed:0,tests:passed,baseline:'4 records; 8 events; 1 active, 1 pending, 1 expired, 1 revoked; 2 alerts',scenario:{events:e.length,records:v.records.length,validChain:v.ok,alteredCopyDetectedAt:1}},null,2));
+})().catch(e=>{console.error(e);process.exit(1)});

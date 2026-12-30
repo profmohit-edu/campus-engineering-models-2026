@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M03 | Energy-Aware Lab Scheduling V2</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap"><a href="../index.html">‹ Return to V2 portfolio</a><div class="eyebrow">M03 • Working model • Version 2.0</div><h1>Energy-Aware Lab Scheduling</h1><p>Weekly, constraint-aware laboratory allocation · synthetic planning workspace</p><p class="author">Mohit Tiwari | Assistant Professor, Department of Computer Science and Engineering | Bharati Vidyapeeth’s College of Engineering, New Delhi</p></div></header>
+<main class="wrap layout">
+<div class="toolbar" role="tablist" aria-label="Model workflow"><button id="tab-config" role="tab" aria-selected="true" aria-controls="config">1 · Scenario editor</button><button id="tab-results" role="tab" aria-selected="false" aria-controls="results">2 · Weekly timetable</button><button id="tab-report" role="tab" aria-selected="false" aria-controls="report">3 · Method &amp; export</button></div>
+<div id="status" class="notice" role="status" aria-live="polite">Load the fictional example, edit constraints, then optimize a full week.</div>
+<section id="config" role="tabpanel" aria-labelledby="tab-config">
+<div class="panel"><h2>Planning inputs</h2><p class="muted">Choose a fixed weekly timetable, then find the least-cost room matching. Every class occupies a two-hour slot. Room and instructor availability apply before optimization.</p>
+<div class="grid" id="tariffs">
+<label>09:00–11:00 rate (₹/kWh)<input id="t0" type="number" min="0" max="1000" step="any"></label>
+<label>11:00–13:00 rate (₹/kWh)<input id="t1" type="number" min="0" max="1000" step="any"></label>
+<label>14:00–16:00 rate (₹/kWh)<input id="t2" type="number" min="0" max="1000" step="any"></label>
+<label>16:00–18:00 rate (₹/kWh)<input id="t3" type="number" min="0" max="1000" step="any"></label></div>
+<div class="grid wide"><div><label for="rooms">Laboratory inventory</label><small>Room ID, capacity, type (General/GPU), base kW, kW/seat, reserved slots</small><textarea id="rooms" rows="5"></textarea></div>
+<div><label for="faculty">Faculty availability</label><small>Faculty ID, unavailable slots; separate slots with semicolons; use Mon@09:00 syntax.</small><textarea id="faculty" rows="5"></textarea></div></div>
+<label for="classes">Weekly classes (editable CSV records, without header)</label><small>Class ID, day (Mon–Fri), slot (09:00/11:00/14:00/16:00), faculty ID, student count, required type (General/GPU)</small><textarea id="classes" rows="13"></textarea>
+<div class="toolbar"><button class="primary" id="run">Optimize weekly timetable</button><button id="reset-demo">Reset fictional example</button><button id="conflict">Try faculty conflict</button></div>
+</div>
+</section>
+<section id="results" role="tabpanel" aria-labelledby="tab-results" hidden><div id="result-body"></div></section>
+<section id="report" role="tabpanel" aria-labelledby="tab-report" hidden>
+<div class="panel"><h2>Engineering method and export</h2><p>Each time slot is a bipartite assignment problem. Dynamic programming over assigned-room bitmasks finds minimum cost for each slot, respecting capacity, lab type, closures, instructor availability and no duplicate instructors. General classes may use GPU labs; GPU classes require GPU labs. Since fixed slots are independent, the sum is the minimum cost for this particular fixed timetable and separable model; ties minimize kWh. The reference baseline is the first feasible distinct-room assignment in supplied inventory order, not an actual institutional schedule.</p><p><strong>Power:</strong> (base kW + per-seat kW × seats) × 2 hours. <strong>Cost:</strong> kWh × slot tariff. The model excludes HVAC, start-up/shutdown effects, travel, real equipment measurements and time-slot reassignment. Results are not realized savings.</p><p>Download the optimized schedule with allocation details, energy and cost, plus the first-feasible comparison file.</p><div class="toolbar"><button id="export-opt" disabled>Download optimized CSV</button><button id="export-base" disabled>Download baseline CSV</button></div><p id="export-state" class="muted">Run a feasible scenario to enable downloads.</p></div>
+</section>
+</main><footer>Faculty portfolio: Mohit Tiwari · Assistant Professor, Department of CSE · Bharati Vidyapeeth’s College of Engineering, New Delhi · Educational synthetic scenario · AI-assisted software development · No institutional adoption or measured energy savings asserted.</footer>
+<script src="model.js"></script><script src="app.js"></script></body></html>

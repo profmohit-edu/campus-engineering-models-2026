@@ -1,0 +1,27 @@
+{
+  "type": "DOM fixture wiring smoke; no browser rendering",
+  "total": 5,
+  "passed": 5,
+  "tests": [
+    {
+      "name": "App derives defaults and renders baseline cards",
+      "passed": true
+    },
+    {
+      "name": "Input edit immediately hides stale results and export",
+      "passed": true
+    },
+    {
+      "name": "Run variation and render changed metrics",
+      "passed": true
+    },
+    {
+      "name": "Tabs, trace filtering and CSV button wired",
+      "passed": true
+    },
+    {
+      "name": "Invalid input clears result and reset restores baseline",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+PASS Original max-min fixture equal
+PASS Original weighted max-min fixture
+PASS Demand cap and nonnegative allocations
+PASS Uniform fairness
+PASS Both policy traces conserve traffic each interval
+PASS Finite queue cap with zero buffer
+PASS Spare capacity and variable bursts
+PASS One-step allocation matches independent water-level reference
+PASS Invalid target is rejected
+PASS Invalid duration/capacity rejected
+PASS No traffic reports undefined fairness/delay
+11 checks passed
+equal {"util":100,"met":48,"targets":60,"loss":823.25,"backlog":348.75,"delay":2620.625272331154,"jitter":300.23767082590615,"fairness":0.6215583039885715}
+weighted {"util":100,"met":37,"targets":60,"loss":859.5000000000002,"backlog":312.5,"delay":3341.297431648717,"jitter":404.958951570385,"fairness":0.611878833333236}

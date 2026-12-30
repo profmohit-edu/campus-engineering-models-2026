@@ -1,0 +1,12 @@
+PASS actual compressed DOCX ZIP extraction & issue-rich structure
+PASS actual improved DOCX: title, ordered headings and table header pass
+PASS actual PDF metadata & untagged dictionary checks
+PASS invalid file rejected (PDF)
+PASS invalid file rejected (Word)
+PASS PDF encryption refused
+PASS compressed PDF indicators do not infer failure
+PASS complex XML guards external entities
+PASS actual OOXML malformed part blocked by CRC
+PASS XML entity decoding and namespaced attributes
+PASS report retains manual review and caveats
+11 checks passed.

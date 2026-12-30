@@ -1,0 +1,13 @@
+PASS baseline counts
+PASS asset registration and normalized lookup
+PASS duplicates blocked
+PASS malformed IDs blocked
+PASS open repair blocks transfer
+PASS duplicate repair blocked
+PASS repair requires valid nonnegative cost
+PASS repair return updates cost, closes ticket and adds ledger
+PASS recycled terminal state
+PASS repair opened from service then recycle closes ticket
+PASS export quoting and formula prefix
+PASS QR generated with actual encoder and distinct payloads
+12 checks passed.

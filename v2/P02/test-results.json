@@ -1,0 +1,38 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    "baseline exact counts",
+    "case-insensitive keyboard barcode lookup",
+    "unknown barcode not matched",
+    "receive six",
+    "issue 22 triggers reorder",
+    "reconcile count five preserves journal",
+    "over-issue rejected atomically",
+    "fractional quantities rejected",
+    "register new fictional SKU",
+    "duplicates rejected",
+    "reorder threshold change",
+    "history and stock CSV valid rows",
+    "serializable local state",
+    "formula prefix escaped in CSV"
+  ],
+  "baseline": {
+    "items": 4,
+    "low": 1,
+    "movements": 0,
+    "zero": 0
+  },
+  "scenario": {
+    "items": 5,
+    "low": 3,
+    "movements": 3,
+    "zero": 0
+  },
+  "water": 5,
+  "journalDeltas": [
+    6,
+    -22,
+    -3
+  ]
+}

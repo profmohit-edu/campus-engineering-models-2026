@@ -1,0 +1,75 @@
+{
+  "testType": "Node component tests: actual model.js used by browser",
+  "passed": 13,
+  "total": 13,
+  "tests": [
+    {
+      "name": "Single customer starts immediately and exact clearance",
+      "passed": true
+    },
+    {
+      "name": "Hand-calculated five FCFS waits",
+      "passed": true
+    },
+    {
+      "name": "Non-preemptive priority dispatch reorders waiting customers",
+      "passed": true
+    },
+    {
+      "name": "Priority never interrupts active service, even with 100% priority",
+      "passed": true
+    },
+    {
+      "name": "No priority means FCFS equivalence",
+      "passed": true
+    },
+    {
+      "name": "Profile distributions are distinct and stay in window",
+      "passed": true
+    },
+    {
+      "name": "All cases have valid timing, unique IDs and nonoverlapping per-desk services",
+      "passed": true
+    },
+    {
+      "name": "Independent event-by-event reference matches dispatch",
+      "passed": true
+    },
+    {
+      "name": "Minimum staffing rec meets target and prior counts miss",
+      "passed": true
+    },
+    {
+      "name": "No feasible staffing when zero wait for 100% under intense rush",
+      "passed": true
+    },
+    {
+      "name": "Changed profile and policy produce reproducible baseline outputs",
+      "passed": true
+    },
+    {
+      "name": "Validation rejects empty, invalid and unknown inputs",
+      "passed": true
+    },
+    {
+      "name": "CSV exports every row and eight fields",
+      "passed": true
+    }
+  ],
+  "defaultResult": {
+    "mean": 34.16074074074075,
+    "p95": 65.70000000000002,
+    "max": 68.43333333333335,
+    "met": 24,
+    "missed": 66,
+    "coverage": 26.666666666666668,
+    "clearance": 121.61666666666667,
+    "utilization": 98.67068658352747,
+    "servedByClose": 88,
+    "priorityMean": 1.1611111111111196,
+    "normalMean": 42.41064814814816,
+    "priorityCount": 18,
+    "peak": 48
+  },
+  "recommendedDesks": 8
+}

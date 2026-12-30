@@ -1,0 +1,50 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "default expected values and all 15 classes allocated",
+      "status": "PASS"
+    },
+    {
+      "name": "independent exhaustive matching agrees for each default slot",
+      "status": "PASS"
+    },
+    {
+      "name": "assignment honors all types, capacities, closures and unique slot-room/faculty pairs",
+      "status": "PASS"
+    },
+    {
+      "name": "faculty conflict rejected with no partial result or savings",
+      "status": "PASS"
+    },
+    {
+      "name": "unavailable faculty rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "oversize class rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "two classes needing sole eligible room fail Hall constraint",
+      "status": "PASS"
+    },
+    {
+      "name": "zero tariffs return zero cost and minimum-energy tie-break",
+      "status": "PASS"
+    },
+    {
+      "name": "tariff doubling doubles every price without changing energy",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid numeric and CSV validation",
+      "status": "PASS"
+    },
+    {
+      "name": "input serialization round-trips and report contains 15 records",
+      "status": "PASS"
+    }
+  ]
+}

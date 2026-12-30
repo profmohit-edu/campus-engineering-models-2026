@@ -1,0 +1,44 @@
+{
+  "method": "Node mocked-DOM execution of portfolio filtering script and static link/branding checks; not browser rendering",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "10 cards and 5+5 category distribution",
+      "status": "PASS"
+    },
+    {
+      "name": "initial visible result count",
+      "status": "PASS"
+    },
+    {
+      "name": "filter model",
+      "status": "PASS"
+    },
+    {
+      "name": "search within model category",
+      "status": "PASS"
+    },
+    {
+      "name": "combined search and category filter can return zero",
+      "status": "PASS"
+    },
+    {
+      "name": "multi-term query with prototype filter",
+      "status": "PASS"
+    },
+    {
+      "name": "reset to all projects",
+      "status": "PASS"
+    },
+    {
+      "name": "each original and v2 path appears",
+      "status": "PASS"
+    },
+    {
+      "name": "requested name and exact affiliation visible",
+      "status": "PASS"
+    }
+  ]
+}

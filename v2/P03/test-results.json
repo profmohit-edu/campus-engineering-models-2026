@@ -1,0 +1,32 @@
+{
+  "passed": 19,
+  "failed": 0,
+  "tests": [
+    "seed has eight events and four records",
+    "baseline distinct statuses and alerts",
+    "requester cannot approve",
+    "reviewer cannot request",
+    "reviewer approves pending",
+    "duplicate approval rejected",
+    "duplicate active code purpose rejected",
+    "retention precedes expiry rejected",
+    "real identifiers rejected",
+    "requester records new pending consent",
+    "steward revoke",
+    "not-due disposition rejected",
+    "retention due on future as-of",
+    "record due review marker only",
+    "changed copied payload detected at event 1",
+    "removed internal event detected",
+    "wrong hash detected",
+    "as-of date does not add events",
+    "CSV exact rows and valid JSON history"
+  ],
+  "baseline": "4 records; 8 events; 1 active, 1 pending, 1 expired, 1 revoked; 2 alerts",
+  "scenario": {
+    "events": 12,
+    "records": 5,
+    "validChain": true,
+    "alteredCopyDetectedAt": 1
+  }
+}

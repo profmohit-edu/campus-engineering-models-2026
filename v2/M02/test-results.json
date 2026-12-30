@@ -1,0 +1,79 @@
+{
+  "testType": "Node component tests: actual model.js used by browser",
+  "passed": 15,
+  "total": 15,
+  "tests": [
+    {
+      "name": "Independent Boolean enumeration: 32 combinations, 23 viable, 14 target-compliant",
+      "passed": true
+    },
+    {
+      "name": "All five failures leave no path and no fabricated timeline",
+      "passed": true
+    },
+    {
+      "name": "No failure chooses local and detection overhead included",
+      "passed": true
+    },
+    {
+      "name": "Site failure forces cloud path",
+      "passed": true
+    },
+    {
+      "name": "Site+WAN failure falls back to offline and misses both targets",
+      "passed": true
+    },
+    {
+      "name": "Prefer compliant slower option over faster stale copy",
+      "passed": true
+    },
+    {
+      "name": "Exactly equal targets pass",
+      "passed": true
+    },
+    {
+      "name": "Impossible targets do not eliminate physically possible recovery",
+      "passed": true
+    },
+    {
+      "name": "Disabled all copies cannot restore",
+      "passed": true
+    },
+    {
+      "name": "Timeline boundaries are continuous and include all elapsed time",
+      "passed": true
+    },
+    {
+      "name": "Budget picks affordable local+offline with explicit tie breaker",
+      "passed": true
+    },
+    {
+      "name": "Higher budget selects all copies under secondary recoverability criterion",
+      "passed": true
+    },
+    {
+      "name": "No budget returns no affordable recommendation",
+      "passed": true
+    },
+    {
+      "name": "Input validation rejects invalid, missing and incompatible parameters",
+      "passed": true
+    },
+    {
+      "name": "CSV includes 32 stable rows with status",
+      "passed": true
+    }
+  ],
+  "defaultResult": {
+    "cost": 3200,
+    "viable": 23,
+    "met": 14,
+    "unrecoverable": 9
+  },
+  "recommendation": {
+    "name": "Local copy + Offline copy",
+    "cost": 1400,
+    "met": 8,
+    "viable": 20
+  }
+}

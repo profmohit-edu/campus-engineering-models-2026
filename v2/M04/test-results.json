@@ -1,0 +1,54 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "default expected daily counts and four-scenario totals",
+      "status": "PASS"
+    },
+    {
+      "name": "independent hourly mass conservation, running opening balance and bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "simple no-demand, no-rain and no-leak analytical balance",
+      "status": "PASS"
+    },
+    {
+      "name": "analytical stock-proportional leakage recurrence",
+      "status": "PASS"
+    },
+    {
+      "name": "overflow and rain capture correctly bounded",
+      "status": "PASS"
+    },
+    {
+      "name": "empty tank, zero supply, positive demand",
+      "status": "PASS"
+    },
+    {
+      "name": "zero intervention exactly reproduces baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "dry week reports expected deficits and zero capture",
+      "status": "PASS"
+    },
+    {
+      "name": "high leakage scenario expected outputs",
+      "status": "PASS"
+    },
+    {
+      "name": "conservation reduces demand exactly 20%",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid input, date order and rainfall hour rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "daily CSV export contains 28 rows and a header",
+      "status": "PASS"
+    }
+  ]
+}

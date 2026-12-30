@@ -1,0 +1,15 @@
+PASS Original step-free first route 295 m
+PASS Unrestricted first route 280 m
+PASS Top-three path lengths match exhaustive independent search
+PASS Closure changes first route to 310 m
+PASS Two closures isolate gate
+PASS Cycles not repeated and route alternatives distinct
+PASS Same endpoint returns zero length
+PASS Edited link length changes optimal route
+PASS New landmark and links create new shortest path
+PASS Duplicate, loops and negative length rejected
+PASS Duplicate name and invalid coordinate rejected
+PASS Invalid endpoints rejected
+12 checks passed
+stepfree [{"nodes":["N1","N5","N6","N4"],"edges":["E4","E5","E6"],"distance":295,"stairs":0},{"nodes":["N1","N2","N5","N6","N4"],"edges":["E1","E7","E5","E6"],"distance":310,"stairs":0},{"nodes":["N1","N5","N6","N3","N4"],"edges":["E4","E5","E8","E3"],"distance":405,"stairs":0}]
+any [{"nodes":["N1","N2","N3","N4"],"edges":["E1","E2","E3"],"distance":280,"stairs":1},{"nodes":["N1","N2","N4"],"edges":["E1","E9"],"distance":280,"stairs":1},{"nodes":["N1","N5","N6","N4"],"edges":["E4","E5","E6"],"distance":295,"stairs":0}]
